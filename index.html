@@ -1,0 +1,1641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>SwineGuard Monitor</title>
+<link rel="icon" type="image/png" href="/static/brand/logo.png">
+<script>window.SG = null/*__SG_BOOT__*/;</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Inter','Segoe UI',Arial,sans-serif}
+:root{--navy:#0f172a;--navy2:#1e293b;--ink:#111827;--mute:#6b7280;--line:#e5e7eb;--bg:#f8fafc;--pri:#4f46e5;
+--g:#16a34a;--gb:#dcfce7;--a:#b45309;--ab:#fef3c7;--r:#b91c1c;--rb:#fee2e2;--b:#1d4ed8;--bb:#dbeafe;--p:#7c3aed;--pb:#ede9fe}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);display:flex;min-height:100vh;font-size:14px}
+aside{width:232px;background:var(--navy);color:#cbd5e1;padding:18px 14px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;flex-shrink:0;overflow-y:auto}
+.brand{display:flex;align-items:center;gap:10px;padding:2px 8px 22px;color:#fff;font-weight:700;font-size:16px}
+.logo{width:32px;height:32px;border-radius:9px;background:var(--pri);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.brand small{display:block;font-weight:400;font-size:10px;color:#94a3b8;margin-top:1px}
+.grp{font-size:10px;letter-spacing:.08em;color:#64748b;padding:14px 10px 8px;font-weight:600}
+aside a{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;color:#cbd5e1;text-decoration:none;font-size:13px;margin-bottom:2px}
+aside a:hover{background:var(--navy2)}
+aside a:focus-visible{outline:2px solid #818cf8;outline-offset:1px}
+aside a.on{background:var(--navy2);color:#fff;font-weight:600;box-shadow:inset 3px 0 0 var(--pri)}
+aside a i{font-style:normal;width:18px;text-align:center}
+.sp{flex:1}
+.foot{border-top:1px solid var(--navy2);padding:12px 10px 0;font-size:11px;color:#94a3b8;line-height:1.5}
+.wrap{flex:1;min-width:0}
+.top{height:60px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:16px;padding:0 28px;position:sticky;top:0;z-index:5}
+.sysinfo{flex:1;font-size:12px;color:var(--mute);display:flex;align-items:center;gap:8px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sysinfo b{color:var(--ink);font-weight:600}
+.live{margin-left:auto;display:flex;align-items:center;gap:14px;font-size:12px;color:var(--mute);white-space:nowrap}
+.live b{color:var(--g)}
+.live.off b{color:var(--r)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--g);display:inline-block;margin-right:5px}
+.live.off .dot{background:var(--r)}
+.user{display:flex;align-items:center;gap:10px;padding-left:16px;border-left:1px solid var(--line)}
+.av{width:32px;height:32px;border-radius:50%;background:#fde68a;display:flex;align-items:center;justify-content:center;font-size:17px}
+.user b{display:block;font-size:12px}
+.user span{font-size:10px;color:var(--mute)}
+main{padding:28px;max-width:1240px}
+.page{display:none}
+.page.on{display:block}
+.head{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;gap:12px}
+.head h1{font-size:23px;font-weight:700}
+.head p{color:var(--mute);font-size:13px;margin-top:4px}
+.btn{background:var(--pri);color:#fff;border:0;border-radius:8px;padding:9px 16px;font-size:13px;font-weight:600;white-space:nowrap;cursor:pointer}
+.btn:hover{background:#4338ca}
+.btn:focus-visible{outline:2px solid #818cf8;outline-offset:2px}
+.grid{display:grid;gap:16px}
+.c4{grid-template-columns:repeat(4,1fr)}
+.c3{grid-template-columns:repeat(3,1fr)}
+.c2{grid-template-columns:1fr 1fr}
+.c21{grid-template-columns:1.6fr 1fr}
+.c12{grid-template-columns:1fr 1.6fr}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;box-shadow:0 1px 3px rgba(15,23,42,.04);min-width:0}
+.card>b.ct{font-size:15px;display:block}
+.stat .top2{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px}
+.ib{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.stat h3{font-size:27px;font-weight:700;line-height:1.2;overflow-wrap:anywhere}
+.stat h3.sm{font-size:21px}
+.stat p{color:var(--mute);font-size:12px;margin-top:5px}
+.pill{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:6px;font-size:11px;font-weight:600;white-space:nowrap}
+.pg{background:var(--gb);color:#166534}
+.pa{background:var(--ab);color:#92400e}
+.pr{background:var(--rb);color:#991b1b}
+.pb{background:var(--bb);color:var(--b)}
+.pp{background:var(--pb);color:#6d28d9}
+.pn{background:#f1f5f9;color:#475569}
+.sec{margin:26px 0 12px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.sec h2{font-size:16px;font-weight:700}
+.sec small{color:var(--mute);font-size:12px}
+.list{padding:0;overflow:hidden}
+.row{display:flex;align-items:center;gap:14px;padding:15px 20px;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row .t{flex:1;min-width:0}
+.row .t b{display:block;font-size:13px}
+.row .t span{font-size:11px;color:var(--mute)}
+.sd{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.bar{height:8px;background:#eef2f7;border-radius:20px;overflow:hidden}
+.bar div{height:100%;border-radius:20px;transition:width .6s,background .4s}
+.kv{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-top:1px solid var(--line);font-size:13px}
+.kv:first-child{border-top:0;padding-top:0}
+.kv span{color:var(--mute)}
+.kv b{text-align:right}
+.kvbox{padding:8px 20px}
+.kvbox .kv:first-child{padding-top:13px}
+.kvbox .kv:last-child{padding-bottom:13px}
+
+/* alert banner */
+.alert{display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:10px;margin-bottom:18px;font-size:13px;font-weight:600;border:1px solid}
+.alert.success{background:var(--gb);border-color:#bbf7d0;color:#166534}
+.alert.warning{background:var(--ab);border-color:#fde68a;color:#92400e}
+.alert.danger{background:var(--rb);border-color:#fecaca;color:#991b1b}
+.alert.info{background:var(--bb);border-color:#bfdbfe;color:#1e40af}
+.pulse{width:8px;height:8px;border-radius:50%;background:currentColor;animation:blink 1.5s infinite;flex-shrink:0}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+@media(prefers-reduced-motion:reduce){.pulse{animation:none}html{scroll-behavior:auto}}
+
+/* thermal + camera */
+.viz{position:relative;border-radius:10px;overflow:hidden;background:#0f172a}
+.viz canvas{display:block;width:100%;height:auto;aspect-ratio:4/3;image-rendering:pixelated}
+.viz .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#94a3b8;font-size:13px;text-align:center;padding:20px}
+.live-tag{position:absolute;top:12px;left:12px;background:#0009;color:#fff;padding:5px 10px;border-radius:6px;font-size:11px;font-weight:600;z-index:2}
+.legend{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:11px;color:var(--mute)}
+.legend i{flex:1;height:6px;border-radius:3px;background:linear-gradient(to right,#2166ac,#4dac26,#ffffbf,#f4a582,#b2182b)}
+.cam{position:relative;background:#0b1220;border-radius:10px;overflow:hidden;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center}
+.cam img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:none}
+.cam .ph{color:#94a3b8;font-size:13px;text-align:center;padding:20px;line-height:1.6}
+.cam .ovl{position:absolute;top:12px;left:12px;display:flex;flex-direction:column;gap:6px;z-index:2}
+.cbadge{background:#0009;color:#fff;font-size:11px;padding:5px 10px;border-radius:6px;font-weight:600}
+.cbadge.on{background:rgba(22,163,74,.92)}
+.cbadge.warn{background:rgba(185,28,28,.92)}
+.camst{font-size:12px;color:var(--mute);margin-top:12px}
+
+/* expandable live video (button on every camera box; made for phones) */
+.cam-ctl{position:absolute;top:10px;right:10px;z-index:3;display:flex;gap:8px}
+.cam-btn{display:inline-flex;align-items:center;gap:6px;background:#0009;color:#fff;border:0;border-radius:8px;padding:0 12px;min-height:38px;font-family:inherit;font-size:12px;font-weight:600;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.cam-btn:hover{background:#000c}
+.cam-btn:focus-visible{outline:2px solid #818cf8;outline-offset:2px}
+.cam .cam-rot{display:none}
+.cam.full{position:fixed;inset:0;z-index:1000;width:100vw;height:100vh;height:100dvh;aspect-ratio:auto;border-radius:0;background:#000}
+.cam.full .cam-ctl{top:max(10px,env(safe-area-inset-top))}
+body.cam-lock{overflow:hidden}
+@media(orientation:portrait){
+  /* phone held upright: turn the picture sideways so it fills the long side of the screen */
+  .cam.full .cam-rot{display:inline-flex}
+  .cam.full.rot{inset:auto;top:0;left:100vw;width:100vh;height:100vw;width:100dvh;transform-origin:top left;transform:rotate(90deg)}
+}
+
+/* state panel */
+.state{display:flex;align-items:center;justify-content:space-between;border-radius:10px;padding:14px 16px;background:#f1f5f9;transition:background .4s}
+.state.s-active{background:var(--gb)}
+.state.s-sleep{background:var(--bb)}
+.state.s-leth{background:var(--ab)}
+.state.s-fever{background:var(--rb)}
+.state .l{font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.state .v{font-size:19px;font-weight:700;margin-top:2px}
+.state .big{display:flex}
+.cells{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cell{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px}
+.cell .l{font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.cell .v{font-size:18px;font-weight:700;margin-top:4px}
+.stack{display:flex;flex-direction:column;gap:14px}
+.sbl{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-bottom:6px}
+.sbs{display:flex;justify-content:space-between;font-size:10px;color:#9ca3af;margin-top:4px}
+.interp{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:12px;color:#475569;line-height:1.6}
+.note{background:#eff6ff;border:1px solid #dbeafe;border-radius:10px;padding:12px 16px;font-size:12px;color:#1e40af;line-height:1.5;margin-bottom:16px}
+.tlr{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:12px;align-items:flex-start}
+.tlr:first-child{border-top:0}
+.tlr .sd{margin-top:4px}
+.tlr .tm{color:var(--mute);width:78px;flex-shrink:0}
+.tlr .ms{color:#374151}
+.feed{padding:6px 20px}
+
+/* ammonia ring */
+.ring{width:190px;height:190px;border-radius:50%;margin:8px auto 14px;display:flex;align-items:center;justify-content:center;transition:background .5s;background:#eef2f7}
+.ring .in{width:140px;height:140px;background:#fff;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .in b{font-size:32px;line-height:1.1}
+.ring .in span{color:var(--mute);font-size:13px}
+.zones{display:flex;flex-direction:column;gap:8px;margin-top:18px;text-align:left}
+.zones div{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--mute)}
+
+/* charts */
+.chart svg{width:100%;height:auto;display:block}
+.chart .empty{padding:56px 0}
+.empty{padding:36px 0;text-align:center;color:var(--mute);font-size:13px}
+.lg{display:flex;gap:16px;font-size:11px;color:var(--mute);margin-top:8px;flex-wrap:wrap}
+.lg span:before{content:'';display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--c);margin-right:6px;vertical-align:-1px}
+.dist{display:flex;height:12px;border-radius:20px;overflow:hidden;margin:16px 0 14px;background:#eef2f7}
+.dist div{height:100%;transition:width .5s}
+
+/* tables */
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:760px}
+th{background:#f8fafc;text-align:left;padding:12px 16px;font-size:12px;color:var(--mute);font-weight:600;white-space:nowrap}
+td{padding:14px 16px;border-top:1px solid var(--line);font-size:13px}
+td.mut{color:var(--mute);white-space:nowrap}
+
+/* pig cards */
+.pig .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.pig p{font-size:13px;margin-top:8px;color:var(--mute);display:flex;justify-content:space-between}
+.pig p b{color:var(--ink)}
+.pig small{display:block;margin-top:8px;color:var(--mute);font-size:11px}
+.pigico{width:34px;height:34px;border-radius:50%;background:var(--bb);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.rd{display:flex;align-items:center;gap:10px;font-size:13px;padding:11px 20px;border-top:1px solid var(--line)}
+.rd:first-child{border-top:0}
+.rd .sw{width:12px;height:12px;border-radius:3px;flex-shrink:0}
+
+.a11y{margin-top:26px;background:#eff6ff;border:1px solid #dbeafe;border-radius:12px;padding:16px 20px;display:flex;gap:13px;align-items:center}
+.a11y .ib{background:#dbeafe;border-radius:50%}
+.a11y h4{font-size:13px;color:#1e40af;margin-bottom:3px}
+.a11y p{font-size:11px;color:#475569;line-height:1.5}
+.toast{position:fixed;bottom:22px;right:22px;background:var(--navy);color:#fff;padding:10px 16px;border-radius:8px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:20}
+.toast.show{opacity:1}
+
+@media(max-width:1000px){
+  .c4{grid-template-columns:1fr 1fr}
+  .c3{grid-template-columns:1fr 1fr}
+  .c21,.c12,.c2{grid-template-columns:1fr}
+  aside{width:64px;padding:14px 8px}
+  aside a span,.brand div,.grp,.foot{display:none}
+  aside a{justify-content:center}
+  .brand{justify-content:center;padding:2px 0 18px}
+}
+@media(max-width:600px){
+  .c4,.c3{grid-template-columns:1fr}
+  .sysinfo,.user{display:none}
+  .top{padding:0 16px}
+  main{padding:18px}
+  .head{flex-wrap:wrap}
+}
+
+/* line icons (replace emoji) */
+.ico{flex-shrink:0;display:inline-block;vertical-align:-2px}
+.logo{color:#fff}
+aside a i{display:flex;align-items:center;justify-content:center}
+.av{color:#92400e}
+.sysinfo .ico{color:var(--mute)}
+.live-tag{display:flex;align-items:center}
+.live-tag .dot{background:#4ade80;margin-right:7px}
+.cbadge{display:inline-flex;align-items:center}
+.cbadge .dot{background:#fff;width:7px;height:7px;margin-right:7px}
+.cam .ph .ico{margin-bottom:10px;opacity:.85}
+.pill .ico{margin:0}
+.kv b .ico{vertical-align:-2px}
+.a11y .ib{background:#dbeafe}
+
+/* history toolbar */
+.hbar{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;padding:14px 18px;margin-bottom:16px}
+.seg{display:inline-flex;background:#f1f5f9;border-radius:9px;padding:3px}
+.seg button{border:0;background:transparent;padding:7px 14px;border-radius:7px;font-size:13px;font-weight:600;color:var(--mute);cursor:pointer}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(15,23,42,.14)}
+.hctl{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.hctl label{font-size:12px;color:var(--mute);font-weight:600}
+.hctl select{border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:13px;background:#fff;color:var(--ink);max-width:100%}
+.hrange{font-size:12px;color:var(--mute);margin:0 4px}
+.btn2{background:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 13px;font-size:13px;font-weight:600;color:var(--ink);cursor:pointer}
+.btn2:hover:not(:disabled){background:#f8fafc}
+.btn2:disabled{opacity:.45;cursor:default}
+.seg button:focus-visible,.btn2:focus-visible,.hctl select:focus-visible{outline:2px solid #818cf8;outline-offset:2px}
+
+/* insights & recommendations */
+.ins-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.ins-top h3{font-size:17px;font-weight:700}
+.instext{margin-top:10px;font-size:13px;color:#374151;line-height:1.6}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.chip{display:flex;align-items:center;gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 14px;font-size:12px}
+.chip>span:first-child{color:var(--mute)}
+.chip b{font-size:13px}
+.recnote{font-size:12px;color:#92400e;background:var(--ab);border-radius:8px;padding:8px 12px;margin:12px 0 4px;line-height:1.5}
+.recs{margin-top:8px}
+.rec{display:flex;gap:12px;padding:13px 0;border-top:1px solid var(--line)}
+.rec:first-child{border-top:0}
+.rec .num{width:24px;height:24px;border-radius:50%;background:var(--pb);color:#6d28d9;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.rec b{display:block;font-size:13px}
+.rec span:not(.num){display:block;font-size:12px;color:#475569;line-height:1.55;margin-top:3px}
+.rec em{display:block;font-style:normal;font-size:11px;color:var(--mute);margin-top:4px}
+
+/* sign out */
+.logout{display:flex;align-items:center;gap:7px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 12px;font-size:12px;font-weight:600;color:var(--ink);cursor:pointer;white-space:nowrap}
+.logout:hover{background:#f8fafc}
+.logout:focus-visible{outline:2px solid #818cf8;outline-offset:2px}
+@media(max-width:600px){.logout span{display:none}.logout{padding:8px 10px}}
+@media(max-width:600px){
+  .live #clk{display:none}
+  .live{gap:10px}
+  .top{gap:10px}
+}
+
+/* ─── notifications bell, account pages, users, activity logs ─── */
+.bellwrap{position:relative}
+.bell{position:relative;display:flex;align-items:center;justify-content:center;width:38px;height:38px;border:1px solid var(--line);background:#fff;border-radius:10px;cursor:pointer;color:var(--ink)}
+.bell:hover{background:#f8fafc}
+.bell:focus-visible{outline:2px solid #818cf8;outline-offset:2px}
+.bell.ring svg{animation:ring .7s ease}
+@keyframes ring{0%,100%{transform:rotate(0)}20%{transform:rotate(14deg)}40%{transform:rotate(-12deg)}60%{transform:rotate(8deg)}80%{transform:rotate(-5deg)}}
+.nbadge{position:absolute;top:-6px;right:-6px;min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:var(--r);color:#fff;font-size:11px;font-weight:700;display:none;align-items:center;justify-content:center;border:2px solid #fff;line-height:1}
+.nbadge.on{display:flex}
+.navbadge{margin-left:auto;background:var(--r);color:#fff;border-radius:10px;padding:1px 7px;font-size:11px;font-weight:700;display:none}
+.navbadge.on{display:inline-block}
+.npanel{position:absolute;right:0;top:46px;width:380px;max-width:calc(100vw - 24px);background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(15,23,42,.16);z-index:30;overflow:hidden}
+.npanel[hidden]{display:none}
+.nphead{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line);font-weight:700;font-size:14px}
+.nplist{max-height:min(420px,60vh);overflow-y:auto}
+.npfoot{padding:10px 16px;border-top:1px solid var(--line);text-align:center;font-size:13px}
+.npfoot a{color:var(--pri);font-weight:600;text-decoration:none}
+.linkbtn{background:none;border:0;color:var(--pri);font-weight:600;font-size:12px;cursor:pointer;padding:4px 6px;border-radius:6px}
+.linkbtn:hover{background:#eef2ff}
+.linkbtn:focus-visible{outline:2px solid #818cf8}
+.nitem{display:flex;gap:11px;padding:12px 16px;border-bottom:1px solid var(--line);cursor:pointer;align-items:flex-start}
+.nitem:last-child{border-bottom:0}
+.nitem:hover{background:#f8fafc}
+.nitem.unread{background:#f5f7ff}
+.nitem .nd{width:9px;height:9px;border-radius:50%;margin-top:5px;flex-shrink:0;background:#cbd5e1}
+.nitem.unread .nd{background:var(--pri)}
+.nitem.lv-critical .nd{background:var(--r)}.nitem.lv-warning .nd{background:#d97706}.nitem.lv-success .nd{background:var(--g)}
+.nbody{flex:1;min-width:0}
+.nbody b{display:block;font-size:13px;line-height:1.35}
+.nitem:not(.unread) .nbody b{font-weight:600;color:#374151}
+.nbody span{display:block;font-size:12px;color:#475569;line-height:1.5;margin-top:2px;word-wrap:break-word}
+.nbody em{display:block;font-style:normal;font-size:11px;color:var(--mute);margin-top:4px}
+.ntoggle{font-size:11px;color:var(--pri);background:none;border:1px solid var(--line);border-radius:6px;padding:3px 7px;cursor:pointer;white-space:nowrap;flex-shrink:0}
+.ntoggle:hover{background:#eef2ff}
+.chipbtn{border:1px solid var(--line);background:#fff;border-radius:20px;padding:6px 14px;font-size:12px;font-weight:600;cursor:pointer;color:var(--ink)}
+.chipbtn.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.btn.sec{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.sec:hover{background:#f8fafc}
+.btn.sm{padding:6px 11px;font-size:12px}
+.btn.dng{background:#fff;color:var(--r);border:1px solid #fecaca}
+.btn.dng:hover{background:var(--rb)}
+.btn:disabled{opacity:.55;cursor:default}
+.btn:focus-visible,.chipbtn:focus-visible{outline:2px solid #818cf8;outline-offset:2px}
+.frm{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;align-items:end}
+.frm label{display:block;font-size:12px;font-weight:600;color:#374151;margin-bottom:5px}
+.frm input,.frm select,.fbar input,.fbar select{width:100%;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;background:#fff;color:var(--ink)}
+.frm input:focus,.frm select:focus,.fbar input:focus,.fbar select:focus{outline:2px solid #818cf8;outline-offset:1px}
+.fbar{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:end;margin-bottom:14px}
+.fbar label{display:block;font-size:11px;font-weight:600;color:var(--mute);margin-bottom:4px}
+.acts{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.fbar .acts{align-self:end}
+.acts.nw{flex-wrap:nowrap}
+.acts select{border:1px solid var(--line);border-radius:6px;padding:5px 6px;font-size:12px;background:#fff}
+.pager{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;font-size:12px;color:var(--mute);flex-wrap:wrap}
+td.wrapc{white-space:normal;min-width:260px;max-width:520px;line-height:1.5}
+.umeta{display:flex;gap:5px;flex-wrap:wrap}
+.pill.pgray{background:#f1f5f9;color:#475569}
+.sect{margin-bottom:18px}
+.sect h3{font-size:15px;margin-bottom:12px}
+@media(max-width:600px){.npanel{position:fixed;left:12px;right:12px;top:68px;width:auto}.bell{width:36px;height:36px}}
+</style>
+</head>
+<body>
+<aside aria-label="Main navigation"><div class="brand"><div class="logo" aria-hidden="true"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="7"/><path d="M6.6 8.2 5 4l4 2M17.4 8.2 19 4l-4 2"/><ellipse cx="12" cy="15.2" rx="3" ry="2"/><path d="M11 15.2h.01M13 15.2h.01M9 11.2h.01M15 11.2h.01"/></svg></div><div>SwineGuard<small>Thermal + Ammonia System</small></div></div><div class="grp">MAIN</div><a href="#overview" id="nav-overview"><i aria-hidden="true"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg></i><span>Overview</span></a><a href="#activity" id="nav-activity"><i aria-hidden="true"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></i><span>Activity Tracker</span></a><a href="#thermal" id="nav-thermal"><i aria-hidden="true"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></svg></i><span>Thermal Camera</span></a><a href="#ammonia" id="nav-ammonia"><i aria-hidden="true"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/><path d="M9.6 4.6A2 2 0 1 1 11 8H2"/><path d="M12.6 19.4A2 2 0 1 0 14 16H2"/></svg></i><span>Ammonia Sensor</span></a><a href="#pigs" id="nav-pigs"><i aria-hidden="true"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="7"/><path d="M6.6 8.2 5 4l4 2M17.4 8.2 19 4l-4 2"/><ellipse cx="12" cy="15.2" rx="3" ry="2"/><path d="M11 15.2h.01M13 15.2h.01M9 11.2h.01M15 11.2h.01"/></svg></i><span>Pig Status</span></a><div class="grp">RECORDS</div><a href="#history" id="nav-history"><i aria-hidden="true"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg></i><span>History Log</span></a><a href="#analytics" id="nav-analytics"><i aria-hidden="true"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg></i><span>Analytics</span></a><div class="grp">ACCOUNT</div><a href="#notifications" id="nav-notifications"><i aria-hidden="true"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></i><span>Notifications</span><b class="navbadge" id="navbadge"></b></a><div class="grp adm" id="grp-admin" style="display:none">ADMINISTRATION</div><a href="#users" id="nav-users" class="adm" style="display:none"><i aria-hidden="true"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></i><span>Users</span></a><a href="#logs" id="nav-logs" class="adm" style="display:none"><i aria-hidden="true"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg></i><span>Activity Logs</span></a><div class="sp"></div><div class="foot">IoT Thermal + Ammonia Detection System<br>Auto-refresh every 1 second</div></aside>
+<div class="wrap"><header class="top"><div class="sysinfo" id="sysinfo"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/></svg> Waiting for the first reading...</div><div class="live" id="live"><span><span class="dot"></span><b id="live-txt">Live Monitoring</b></span><span id="clk">--</span></div><div class="bellwrap" id="bellwrap"><button type="button" class="bell" id="bell" aria-label="Notifications" aria-haspopup="true" aria-expanded="false" aria-controls="npanel"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="nbadge" id="nbadge" aria-live="polite"></span></button>
+<div class="npanel" id="npanel" hidden role="dialog" aria-label="Notifications"><div class="nphead"><span>Notifications</span><button type="button" class="linkbtn" id="np-readall">Mark all as read</button></div><div class="nplist" id="nplist"></div><div class="npfoot"><a href="#notifications" id="np-all">View all notifications</a></div></div></div><div class="user"><div class="av" aria-hidden="true"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div><div><b id="u-name">Farm Manager</b><span id="u-role">Monitoring dashboard</span></div></div><a class="logout" href="/change-password" title="Change your password"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>Password</span></a><button type="button" class="logout" onclick="logout()" title="Sign out of the dashboard"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg><span>Log out</span></button></header>
+<main><section class="page on" id="page-overview" aria-label="Overview"><div class="head"><div><h1>Overview</h1><p>Monitor pig activity, temperature, and environmental conditions in one place.</p></div><button class="btn" type="button" onclick="exportReport()" title="Download the reading log as a CSV file">Export Report</button></div><div id="abar" class="alert info" role="status"><span class="pulse"></span><span id="amsg">System starting...</span></div><div class="grid c4"><div class="card stat"><div class="top2"><div class="ib" style="background:#fee2e2;color:#b91c1c" aria-hidden="true"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></svg></div><span class="pill pn" id="ov-max-pill">--</span></div><h3 id="ov-max-val">--</h3><p id="ov-max-sub">Highest surface temperature</p></div><div class="card stat"><div class="top2"><div class="ib" style="background:#fef3c7;color:#b45309" aria-hidden="true"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/><path d="M9.6 4.6A2 2 0 1 1 11 8H2"/><path d="M12.6 19.4A2 2 0 1 0 14 16H2"/></svg></div><span class="pill pn" id="ov-nh3-pill">--</span></div><h3 id="ov-nh3-val">--</h3><p id="ov-nh3-sub">Ammonia · Safe below 25 ppm</p></div><div class="card stat"><div class="top2"><div class="ib" style="background:#dbeafe;color:#1d4ed8" aria-hidden="true"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div><span class="pill pn" id="ov-act-pill">--</span></div><h3 class="sm" id="ov-act-val">--</h3><p id="ov-act-sub">Activity state</p></div><div class="card stat"><div class="top2"><div class="ib" style="background:#dcfce7;color:#15803d" aria-hidden="true"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="7"/><path d="M6.6 8.2 5 4l4 2M17.4 8.2 19 4l-4 2"/><ellipse cx="12" cy="15.2" rx="3" ry="2"/><path d="M11 15.2h.01M13 15.2h.01M9 11.2h.01M15 11.2h.01"/></svg></div><span class="pill pn" id="ov-pig-pill">--</span></div><h3 class="sm" id="ov-pig-val">--</h3><p id="ov-pig-sub">Pig detection</p></div></div><div class="sec"><h2>Live Monitoring</h2></div><div class="grid c21"><div class="card"><b class="ct" style="margin-bottom:12px">Live camera feed</b><div class="cam"><div class="ovl"><div class="cbadge on"><span class="dot"></span>LIVE</div><div class="cbadge" id="ov-cam-badge">--</div></div><img id="ov-cam-img" alt="Live camera feed with thermal heat overlay"><div class="ph" id="ov-cam-ph"><svg class="ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg><br>Camera stream starts when this tab is open</div></div><div class="camst" id="ov-cam-status">Loading camera...</div></div><div class="card list kvbox"><div class="kv"><span>Highest Surface Temperature</span><b id="kv-max">--</b></div><div class="kv"><span>Average Temperature</span><b id="kv-avg">--</b></div><div class="kv"><span>Ammonia Level</span><b id="kv-nh3">--</b></div><div class="kv"><span>ML Fever Risk</span><b id="kv-risk">--</b></div><div class="kv"><span>Temperature Trend</span><b id="kv-trend">--</b></div><div class="kv"><span>Hot Zone</span><b id="kv-zone">--</b></div><div class="kv"><span>Pig Detection</span><b id="kv-pig">--</b></div><div class="kv"><span>Activity State</span><b id="kv-state">--</b></div><div class="kv"><span>Activity Score</span><b id="kv-act">--</b></div><div class="kv"><span>System Status</span><b><span class="pill pn" id="kv-status">--</span></b></div></div></div><div class="sec"><h2>Insights &amp; Recommendations</h2><small>Same guidance as the Telegram alerts</small></div><div class="card" id="ins-head"><div class="ins-top"><span class="pill pn" id="ins-pill"><svg class="ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/></svg> Waiting</span><h3 id="ins-title">Waiting for the first sensor reading</h3></div><p class="instext" id="ins-text">Recommendations appear here as soon as the readings arrive.</p><div class="chips" id="ins-chips"></div><p class="camst" id="ins-sleep" style="display:none">Pig is resting: low activity is expected, and Telegram skips alerts while a pig is sleeping.</p><p class="camst">Telegram sends this guidance at most once per minute while an alert condition lasts.</p></div><div class="grid c2" id="ins-groups" style="margin-top:16px"></div><div class="sec"><h2>Ammonia Level</h2></div><div class="grid c2"><div class="card" style="text-align:center"><b class="ct" style="text-align:left">Ammonia level</b><div class="ring" id="ov-ring" role="img" aria-label="Ammonia gauge"><div class="in"><b id="ov-ring-val">--</b><span>ppm</span></div></div><span class="pill pn" id="ov-ring-pill">--</span><div class="zones"><div><span>Safe zone</span><span class="pill pg">0 - 25 ppm</span></div><div><span>Warning zone</span><span class="pill pa">25 - 35 ppm</span></div><div><span>Danger zone</span><span class="pill pr">above 35 ppm</span></div></div></div><div class="card"><b class="ct">Ammonia trend — recent readings</b><div class="chart" id="chart-ov-nh3" style="margin-top:12px"></div></div></div></section><section class="page" id="page-activity" aria-label="Activity Tracker"><div class="head"><div><h1>Activity Tracker</h1><p>Track movement and activity levels of the monitored pigs.</p></div><button class="btn" type="button" onclick="exportReport()" title="Download the reading log as a CSV file">Export Report</button></div><div id="act-alert" class="alert info" role="status"><span class="pulse"></span><span id="act-msg">Waiting for activity data...</span></div><div class="grid c4"><div class="card stat"><div class="top2"><div class="ib" style="background:#dbeafe;color:#1d4ed8" aria-hidden="true"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div><span class="pill pn" id="ac-score-pill">--</span></div><h3 id="ac-score-val">--</h3><p id="ac-score-sub">Activity score · Thermal + PIR blend</p></div><div class="card stat"><div class="top2"><div class="ib" style="background:#dcfce7;color:#15803d" aria-hidden="true"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div><span class="pill pn" id="ac-state-pill">State</span></div><h3 id="ac-state-val">--</h3><p id="ac-state-sub">Detected activity state</p></div><div class="card stat"><div class="top2"><div class="ib" style="background:#fef3c7;color:#b45309" aria-hidden="true"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="7"/><path d="M6.6 8.2 5 4l4 2M17.4 8.2 19 4l-4 2"/><ellipse cx="12" cy="15.2" rx="3" ry="2"/><path d="M11 15.2h.01M13 15.2h.01M9 11.2h.01M15 11.2h.01"/></svg></div><span class="pill pn" id="ac-pig-pill">Live</span></div><h3 id="ac-pig-val">--</h3><p id="ac-pig-sub">Pig detected</p></div><div class="card stat"><div class="top2"><div class="ib" style="background:#ede9fe;color:#6d28d9" aria-hidden="true"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><span class="pill pn" id="ac-time-pill">Live</span></div><h3 id="ac-time-val">--</h3><p id="ac-time-sub">Last update · Live sensor data</p></div></div><div class="sec"><h2>Live Camera &amp; Activity State</h2></div><div class="grid c2"><div class="card"><div class="cam" id="cam-wrap"><div class="ovl"><div class="cbadge on"><span class="dot"></span>LIVE</div><div class="cbadge" id="cam-state-badge">Loading...</div></div><img id="act-cam-img" alt="Webcam with heat detection boxes"><div class="ph" id="act-cam-ph"><svg class="ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg><br>Connecting to webcam...<br>Thermal bounding boxes appear when a pig is detected</div></div><div class="camst" id="cam-detail-status">Camera not yet connected</div></div><div class="card stack"><b class="ct">Current activity state</b><div class="state" id="act-state-pill"><div><div class="l">Detected state</div><div class="v" id="act-state-val">--</div></div><span class="big" id="act-state-icon" aria-hidden="true"><svg class="ico" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="7"/><path d="M6.6 8.2 5 4l4 2M17.4 8.2 19 4l-4 2"/><ellipse cx="12" cy="15.2" rx="3" ry="2"/><path d="M11 15.2h.01M13 15.2h.01M9 11.2h.01M15 11.2h.01"/></svg></span></div><div><div class="sbl"><span>Activity score</span><span id="act-score-pct">-- %</span></div><div class="bar" style="height:10px"><div id="act-score-bar" style="width:0%;background:#16a34a"></div></div><div class="sbs"><span>Sleeping</span><span>Low</span><span>Active</span></div></div><div class="cells"><div class="cell"><div class="l">Pig detected</div><div class="v" id="act-pig-det">--</div></div><div class="cell"><div class="l">Confidence</div><div class="v" id="act-pig-conf">--%</div></div><div class="cell"><div class="l">Activity level</div><div class="v" id="act-level">--</div></div><div class="cell"><div class="l">NH3 status</div><div class="v" id="act-nh3-status">--</div></div></div><div class="interp" id="act-interpret">Waiting for data from sensor...</div></div></div><div class="sec"><h2>Motion Zones (PIR sensors)</h2><small id="pir-count"></small></div><div class="card list" id="pir-list"><div class="empty">No PIR motion data received yet.</div></div><div class="sec"><h2>Activity Trend</h2><small>Recent readings</small></div><div class="card"><div class="chart" id="chart-activity"></div></div><div class="sec"><h2>Activity Timeline</h2><small>Last 20 events</small></div><div class="card feed" id="act-timeline"><div class="empty">No events yet...</div></div><div class="sec"><h2>Activity State Reference Guide</h2></div><div class="card list tw"><table><thead><tr><th>State</th><th>Score range</th><th>What it means</th><th>Action</th></tr></thead><tbody><tr><td><span class="pill pg"><svg class="ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> ACTIVE</span></td><td>≥ 0.60</td><td>Normal movement, feeding or walking around pen</td><td>Normal monitoring</td></tr><tr><td><span class="pill pb"><svg class="ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg> SLEEPING</span></td><td>0.25 – 0.60, temp ≤ 40°C</td><td>Resting — low activity, temperature normal</td><td>Normal — no action needed</td></tr><tr><td><span class="pill pb"><svg class="ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg> DEEP_SLEEP</span></td><td>&lt; 0.25, temp ≤ 39.5°C</td><td>Deep rest phase — very little movement</td><td>Normal — check again in 30 min</td></tr><tr><td><span class="pill pa"><svg class="ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="16" height="10" rx="2"/><line x1="22" y1="11" x2="22" y2="13"/><line x1="6" y1="11" x2="6" y2="13"/></svg> LETHARGIC</span></td><td>Low score, high temp or NH3</td><td>Abnormally inactive — possible illness or distress</td><td>Inspect pig, check ventilation</td></tr></tbody></table></div></section><section class="page" id="page-thermal" aria-label="Thermal Camera"><div class="head"><div><h1>Thermal Camera</h1><p>View live thermal readings and detected heat zones.</p></div><button class="btn" type="button" onclick="exportReport()" title="Download the reading log as a CSV file">Export Report</button></div><div class="grid c4"><div class="card stat"><div class="top2"><div class="ib" style="background:#fee2e2;color:#b91c1c" aria-hidden="true"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></svg></div><span class="pill pn" id="th-max-pill">--</span></div><h3 id="th-max-val">--</h3><p id="th-max-sub">Highest detected surface (skin) temperature</p></div><div class="card stat"><div class="top2"><div class="ib" style="background:#dbeafe;color:#1d4ed8" aria-hidden="true"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="7"/><path d="M6.6 8.2 5 4l4 2M17.4 8.2 19 4l-4 2"/><ellipse cx="12" cy="15.2" rx="3" ry="2"/><path d="M11 15.2h.01M13 15.2h.01M9 11.2h.01M15 11.2h.01"/></svg></div><span class="pill pn" id="th-pig-pill">--</span></div><h3 class="sm" id="th-pig-val">--</h3><p id="th-pig-sub">Pig detection · Current thermal frame</p></div><div class="card stat"><div class="top2"><div class="ib" style="background:#dcfce7;color:#15803d" aria-hidden="true"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></svg></div><span class="pill pg" id="th-range-pill">Normal</span></div><h3 class="sm" id="th-range-val">&lt; +1.5°C</h3><p id="th-range-sub">Normal: within 1.5°C of this pen's own surface temperature</p></div><div class="card stat"><div class="top2"><div class="ib" style="background:#dcfce7;color:#15803d" aria-hidden="true"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg></div><span class="pill pn" id="th-sensor-pill">--</span></div><h3 class="sm" id="th-sensor-val">--</h3><p id="th-sensor-sub">Thermal sensor · MLX90640 (~4 Hz)</p></div></div><div class="sec"><h2>Live Thermal Feed</h2></div><div class="grid c2"><div class="card"><b class="ct" style="margin-bottom:12px">Thermal heatmap · MLX90640 real time</b><div class="viz"><div class="live-tag"><span class="dot"></span>THERMAL CAMERA · LIVE</div><canvas id="tc2" width="640" height="480" role="img" aria-label="Live thermal feed"></canvas><div class="ph" id="tc2-ph">Waiting for thermal data...</div></div><div class="legend"><span>25°C cool</span><i></i><span>42°C hot</span></div></div><div class="card"><b class="ct" style="margin-bottom:12px">Camera view with heat detection boxes</b><div class="cam"><img id="cam-img" alt="Live camera feed with thermal heat overlay"><div class="ph" id="cam-ph"><svg class="ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg><br>Camera stream starts when this tab is open</div></div><div class="camst" id="cam-status">Loading camera...</div></div></div><div class="sec"><h2>Detection Summary</h2></div><div class="card list kvbox"><div class="kv"><span>Hot zone</span><b id="ds-zone">--</b></div><div class="kv"><span>Pig detection</span><b id="ds-pig">--</b></div><div class="kv"><span>Minimum temperature</span><b id="ds-min">--</b></div><div class="kv"><span>Average temperature</span><b id="ds-avg">--</b></div><div class="kv"><span>Maximum temperature</span><b id="ds-max">--</b></div><div class="kv"><span>Last scan</span><b id="ds-scan">--</b></div><div class="kv"><span>Health status</span><b><span class="pill pn" id="ds-status">--</span></b></div></div><div class="sec"><h2>Temperature Reference Guide</h2></div><div class="card list"><div class="rd"><span class="sw" style="background:#4dac26"></span><span>Normal: within 1.5°C of this pen's own normal surface (skin) temperature</span></div><div class="rd"><span class="sw" style="background:#f4a582"></span><span>Elevated: 1.5°C or more above normal for 10 min (or one pig hotter than the others) — check with a thermometer</span></div><div class="rd"><span class="sw" style="background:#b2182b"></span><span>Fever suspected: 2.5°C or more above normal for 10 min — check now</span></div><div class="rd"><span class="sw" style="background:#2166ac"></span><span>Cool background: below 36°C — environment temperature</span></div></div></section><section class="page" id="page-ammonia" aria-label="Ammonia Sensor"><div class="head"><div><h1>Ammonia Sensor</h1><p>Monitor environmental ammonia readings from the sensor system.</p></div><button class="btn" type="button" onclick="exportReport()" title="Download the reading log as a CSV file">Export Report</button></div><div class="grid c4"><div class="card stat"><div class="top2"><div class="ib" style="background:#fef3c7;color:#b45309" aria-hidden="true"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/><path d="M9.6 4.6A2 2 0 1 1 11 8H2"/><path d="M12.6 19.4A2 2 0 1 0 14 16H2"/></svg></div><span class="pill pn" id="am-cur-pill">--</span></div><h3 id="am-cur-val">--</h3><p id="am-cur-sub">Current level</p></div><div class="card stat"><div class="top2"><div class="ib" style="background:#fef3c7;color:#b45309" aria-hidden="true"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/></svg></div><span class="pill pn" id="am-st-pill">--</span></div><h3 id="am-st-val">--</h3><p id="am-st-sub">Status · Current sensor state</p></div><div class="card stat"><div class="top2"><div class="ib" style="background:#dbeafe;color:#1d4ed8" aria-hidden="true"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg></div><span class="pill pb" id="am-avg-pill">Avg</span></div><h3 id="am-avg-val">--</h3><p id="am-avg-sub">Average</p></div><div class="card stat"><div class="top2"><div class="ib" style="background:#fee2e2;color:#b91c1c" aria-hidden="true"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></div><span class="pill pn" id="am-peak-pill">Peak</span></div><h3 id="am-peak-val">--</h3><p id="am-peak-sub">Peak</p></div></div><div class="sec"><h2>Current Ammonia Level</h2></div><div class="grid c12"><div class="card" style="text-align:center"><b class="ct" style="text-align:left">Ammonia level</b><div class="ring" id="am-ring" role="img" aria-label="Ammonia gauge"><div class="in"><b id="am-ring-val">--</b><span>ppm</span></div></div><span class="pill pn" id="am-ring-pill">--</span><div class="zones"><div><span>Safe zone</span><span class="pill pg">0 - 25 ppm</span></div><div><span>Warning zone</span><span class="pill pa">25 - 35 ppm</span></div><div><span>Danger zone</span><span class="pill pr">above 35 ppm</span></div></div></div><div class="card"><b class="ct">Ammonia trend — recent readings</b><div class="chart" id="chart-nh3" style="margin-top:12px"></div></div></div><div class="sec"><h2>Sensor Information</h2></div><div class="grid c4"><div class="card"><span style="font-size:12px;color:#6b7280">Sensor</span><p style="margin-top:8px;font-size:15px;font-weight:700">MQ-135 + ADS1115</p></div><div class="card"><span style="font-size:12px;color:#6b7280">Reading Frequency</span><p style="margin-top:8px;font-size:15px;font-weight:700">About every second</p></div><div class="card"><span style="font-size:12px;color:#6b7280">Last Reading</span><p style="margin-top:8px;font-size:15px;font-weight:700"><span id="am-last">--</span></p></div><div class="card"><span style="font-size:12px;color:#6b7280">Sensor Status</span><p style="margin-top:8px;font-size:15px;font-weight:700"><span class="pill pn" id="am-sstatus">--</span></p></div></div><div class="sec"><h2>Ammonia Health Guide for Pigs</h2></div><div class="card list tw"><table><thead><tr><th>Level</th><th>Range</th><th>Effect on pigs</th><th>Action needed</th></tr></thead><tbody><tr><td><span class="pill pg"><svg class="ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Safe</span></td><td>0 - 25 ppm</td><td>No effect on health</td><td>Normal operation</td></tr><tr><td><span class="pill pa"><svg class="ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg> Warning</span></td><td>25 - 35 ppm</td><td>Respiratory irritation, reduced feed intake</td><td>Improve ventilation</td></tr><tr><td><span class="pill pr"><svg class="ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> Danger</span></td><td>35 - 50 ppm</td><td>Eye irritation, reduced growth rate</td><td>Immediate ventilation</td></tr><tr><td><span class="pill" style="background:#3e2020;color:#ff8a80"><svg class="ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg> Critical</span></td><td>above 50 ppm</td><td>Serious lung damage possible</td><td>Evacuate and treat</td></tr></tbody></table></div></section><section class="page" id="page-pigs" aria-label="Pig Status"><div class="head"><div><h1>Pig Status</h1><p>View pen-level health, detection and activity information.</p></div><button class="btn" type="button" onclick="exportReport()" title="Download the reading log as a CSV file">Export Report</button></div><div class="grid c4"><div class="card stat"><div class="top2"><div class="ib" style="background:#dcfce7;color:#15803d" aria-hidden="true"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="7"/><path d="M6.6 8.2 5 4l4 2M17.4 8.2 19 4l-4 2"/><ellipse cx="12" cy="15.2" rx="3" ry="2"/><path d="M11 15.2h.01M13 15.2h.01M9 11.2h.01M15 11.2h.01"/></svg></div><span class="pill pn" id="ps-det-pill">--</span></div><h3 class="sm" id="ps-det-val">--</h3><p id="ps-det-sub">Pig detection</p></div><div class="card stat"><div class="top2"><div class="ib" style="background:#fee2e2;color:#b91c1c" aria-hidden="true"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></svg></div><span class="pill pn" id="ps-health-pill">--</span></div><h3 class="sm" id="ps-health-val">--</h3><p id="ps-health-sub">Health status</p></div><div class="card stat"><div class="top2"><div class="ib" style="background:#dbeafe;color:#1d4ed8" aria-hidden="true"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div><span class="pill pn" id="ps-act-pill">--</span></div><h3 class="sm" id="ps-act-val">--</h3><p id="ps-act-sub">Activity state</p></div><div class="card stat"><div class="top2"><div class="ib" style="background:#fef3c7;color:#b45309" aria-hidden="true"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/><path d="M9.6 4.6A2 2 0 1 1 11 8H2"/><path d="M12.6 19.4A2 2 0 1 0 14 16H2"/></svg></div><span class="pill pn" id="ps-air-pill">--</span></div><h3 class="sm" id="ps-air-val">--</h3><p id="ps-air-sub">Air quality (ammonia)</p></div></div><div class="sec"><h2>Pen Status</h2></div><div class="note">These readings describe the whole pen. Individual pig values are not shown because the number of pigs under test is not set.</div><div class="grid c2"><div class="card"><b class="ct">Current readings</b><div style="margin-top:14px"><div class="kv"><span>Highest temperature</span><b id="ps-max">--</b></div><div class="kv"><span>Average temperature</span><b id="ps-avg">--</b></div><div class="kv"><span>ML fever risk</span><b id="ps-risk">--</b></div><div class="kv"><span>Temperature trend</span><b id="ps-trend">--</b></div><div class="kv"><span>Hot zone</span><b id="ps-zone">--</b></div><div class="kv"><span>Activity level</span><b id="ps-level">--</b></div></div></div><div class="card"><b class="ct">Latest alert</b><p style="margin:12px 0 14px"><span class="pill pn" id="pa-pill">--</span></p><div class="kv"><span>Detected</span><b id="pa-time">--</b></div><div class="kv"><span>Max temperature</span><b id="pa-temp">--</b></div><div class="kv"><span>Hot zone</span><b id="pa-zone">--</b></div><p class="camst">Latest alert since this page was opened. Older alerts are in the History Log.</p></div></div></section><section class="page" id="page-history" aria-label="History Log"><div class="head"><div><h1>History Log</h1><p>Review previous sensor readings, pig activity, and health monitoring events.</p></div><button class="btn" type="button" onclick="exportReport()" title="Download the reading log as a CSV file">Export Report</button></div><div class="grid c4"><div class="card stat"><div class="top2"><div class="ib" style="background:#dbeafe;color:#1d4ed8" aria-hidden="true"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div><span class="pill pb" id="hs-total-pill">Log</span></div><h3 id="hs-total-val">--</h3><p id="hs-total-sub">Readings</p></div><div class="card stat"><div class="top2"><div class="ib" style="background:#fef3c7;color:#b45309" aria-hidden="true"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></div><span class="pill pa" id="hs-el-pill">Thermal</span></div><h3 id="hs-el-val">--</h3><p id="hs-el-sub">Elevated temperature readings</p></div><div class="card stat"><div class="top2"><div class="ib" style="background:#fee2e2;color:#b91c1c" aria-hidden="true"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div><span class="pill pn" id="hs-fv-pill">--</span></div><h3 id="hs-fv-val">--</h3><p id="hs-fv-sub">Fever readings · Requires review</p></div><div class="card stat"><div class="top2"><div class="ib" style="background:#ede9fe;color:#6d28d9" aria-hidden="true"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></svg></div><span class="pill pp" id="hs-pk-pill">Peak</span></div><h3 id="hs-pk-val">--</h3><p id="hs-pk-sub">Peak temperature (pig detected)</p></div></div><div class="sec"><h2>Monitoring History</h2><small id="hm-sub">Saved records · newest first</small></div><div class="card hbar"><div class="seg" role="group" aria-label="History source"><button type="button" id="hm-saved" class="on" aria-pressed="true" onclick="histSetMode('saved')">Saved records</button><button type="button" id="hm-live" aria-pressed="false" onclick="histSetMode('live')">Live session</button></div><div class="hctl" id="hm-saved-ctl"><label for="hm-date">Date</label><select id="hm-date" onchange="histPick(this.value)"></select><span class="hrange" id="hm-range"></span><button type="button" class="btn2" id="hm-newer" onclick="histPage(-1)">Newer</button><button type="button" class="btn2" id="hm-older" onclick="histPage(1)">Older</button><button type="button" class="btn2" onclick="histRefresh()">Refresh</button></div></div><div class="note" id="hm-note" style="display:none"></div><div class="card list tw"><table><thead><tr><th>Date</th><th>Time</th><th>Max temp</th><th>Avg temp</th><th>Ammonia</th><th>Risk</th><th>Hot zone</th><th>Activity</th><th>Status</th></tr></thead><tbody id="htbl"><tr><td colspan="9" style="color:#6b7280;text-align:center;padding:28px">Loading saved records...</td></tr></tbody></table></div><div class="sec"><h2>Monitoring Summary</h2></div><div class="grid c2"><div class="card"><b class="ct">Sensor Activity</b><div style="margin-top:14px"><div class="kv"><span>Readings shown</span><b id="hl-readings">--</b></div><div class="kv"><span>Thermal sensor</span><b>MLX90640</b></div><div class="kv"><span>Ammonia sensor</span><b>MQ-135</b></div></div></div><div class="card"><b class="ct">Latest Alert</b><p style="margin:12px 0 14px"><span class="pill pn" id="hl-pill">--</span></p><div class="kv"><span>Detected</span><b id="hl-time">--</b></div><div class="kv"><span>Max temperature</span><b id="hl-temp">--</b></div><div class="kv"><span>Hot zone</span><b id="hl-zone">--</b></div></div></div></section><section class="page" id="page-analytics" aria-label="Analytics"><div class="head"><div><h1>Analytics</h1><p>Review trends, correlations, and overall herd health.</p></div><button class="btn" type="button" onclick="exportReport()" title="Download the reading log as a CSV file">Export Report</button></div><div class="grid c4"><div class="card stat"><div class="top2"><div class="ib" style="background:#dbeafe;color:#1d4ed8" aria-hidden="true"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 17H7A5 5 0 0 1 7 7h2"/><path d="M15 7h2a5 5 0 1 1 0 10h-2"/><line x1="8" y1="12" x2="16" y2="12"/></svg></div><span class="pill pn" id="an-c1-pill">Waiting</span></div><h3 class="sm" id="an-c1-val">--</h3><p id="an-c1-sub">Temperature ↔ Activity</p></div><div class="card stat"><div class="top2"><div class="ib" style="background:#fef3c7;color:#b45309" aria-hidden="true"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 17H7A5 5 0 0 1 7 7h2"/><path d="M15 7h2a5 5 0 1 1 0 10h-2"/><line x1="8" y1="12" x2="16" y2="12"/></svg></div><span class="pill pn" id="an-c2-pill">Waiting</span></div><h3 class="sm" id="an-c2-val">--</h3><p id="an-c2-sub">Temperature ↔ Ammonia</p></div><div class="card stat"><div class="top2"><div class="ib" style="background:#ede9fe;color:#6d28d9" aria-hidden="true"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 17H7A5 5 0 0 1 7 7h2"/><path d="M15 7h2a5 5 0 1 1 0 10h-2"/><line x1="8" y1="12" x2="16" y2="12"/></svg></div><span class="pill pn" id="an-c3-pill">Waiting</span></div><h3 class="sm" id="an-c3-val">--</h3><p id="an-c3-sub">Ammonia ↔ Activity</p></div><div class="card stat"><div class="top2"><div class="ib" style="background:#dcfce7;color:#15803d" aria-hidden="true"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg></div><span class="pill pg" id="an-n-pill">Sample</span></div><h3 class="sm" id="an-n-val">--</h3><p id="an-n-sub">Readings used for correlation</p></div></div><div class="sec"><h2>Correlation Insights</h2><small id="analytics-status">Loading analytics...</small></div><div class="card list" id="corr-insights" style="display:none"></div><div class="note" style="margin-top:16px">Correlation values range from -1 to +1. Values near 0 mean no relationship, near +1 mean they rise/fall together, near -1 mean one rises as the other falls (e.g. activity dropping as temperature rises can indicate fever-related lethargy).</div><div class="sec"><h2>Trends</h2><small>Recent readings</small></div><div class="grid c2"><div class="card"><b class="ct">Activity score (%)</b><div class="chart" id="chart-an-act" style="margin-top:12px"></div></div><div class="card"><b class="ct">Ammonia (ppm)</b><div class="chart" id="chart-an-nh3" style="margin-top:12px"></div></div></div><div class="sec"><h2>Temperature &amp; Risk</h2></div><div class="grid c2"><div class="card"><b class="ct">Temperature (°C)</b><div class="chart" id="chart-an-temp" style="margin-top:12px"></div><div class="lg"><span style="--c:#dc2626">Max temperature</span><span style="--c:#2563eb">Average temperature</span></div></div><div class="card"><b class="ct">ML fever risk (%)</b><div class="chart" id="chart-an-risk" style="margin-top:12px"></div></div></div><div class="sec"><h2>Status Distribution &amp; Insights</h2></div><div class="grid c21"><div class="card list" id="an-insights"></div><div class="card"><b class="ct">Status distribution</b><div id="an-dist"></div></div></div></section><section class="page" id="page-notifications" aria-label="Notifications"><div class="head"><div><h1>Notifications</h1><p>Alerts and account messages for you. New ones appear here by themselves.</p></div><div class="acts"><button class="chipbtn on" type="button" id="nf-all">All</button><button class="chipbtn" type="button" id="nf-unread">Unread</button><button class="btn sec sm" type="button" id="nf-readall">Mark all as read</button></div></div><div class="card" style="padding:0"><div id="nf-list"></div></div><div class="pager"><span id="nf-count"></span><button class="btn sec sm" type="button" id="nf-more" style="display:none">Load more</button></div></section>
+<section class="page" id="page-users" aria-label="Users"><div class="head"><div><h1>Users</h1><p>Create accounts and manage who can sign in. New users receive a temporary password by e-mail and must choose their own at first sign-in.</p></div></div>
+<div class="card sect"><h3>Add a user</h3><form class="frm" id="uf" autocomplete="off"><div><label for="uf-name">Full name</label><input id="uf-name" required maxlength="80"></div><div><label for="uf-user">Username</label><input id="uf-user" required maxlength="30" pattern="[A-Za-z0-9_.\-]{3,30}" title="3-30 letters, numbers, dot, dash or underscore"></div><div><label for="uf-mail">E-mail</label><input id="uf-mail" type="email" required maxlength="120"></div><div><label for="uf-role">Role</label><select id="uf-role"><option value="farmer">Farmer</option><option value="admin">Administrator</option></select></div><div><button class="btn" type="submit" id="uf-go">Create &amp; e-mail password</button></div></form></div>
+<div class="card" style="padding:0"><div class="tw"><table><thead><tr><th>User</th><th>E-mail</th><th>Role</th><th>Status</th><th>Last sign-in</th><th>Actions</th></tr></thead><tbody id="ut-body"><tr><td colspan="6" class="empty">Loading...</td></tr></tbody></table></div></div></section>
+<section class="page" id="page-logs" aria-label="Activity Logs"><div class="head"><div><h1>Activity Logs</h1><p>Audit trail of who did what. Entries cannot be edited or deleted.</p></div><div class="acts"><button class="btn sec" type="button" id="lg-verify">Verify integrity</button><button class="btn" type="button" id="lg-export">Export CSV</button></div></div>
+<div id="lg-integrity" class="alert info" role="status" style="display:none"></div>
+<div class="card"><form class="fbar" id="lg-form"><div><label for="lg-q">Search</label><input id="lg-q" placeholder="user, action, text, IP"></div><div><label for="lg-module">Module</label><select id="lg-module"><option value="">All modules</option></select></div><div><label for="lg-action">Action</label><select id="lg-action"><option value="">All actions</option></select></div><div><label for="lg-status">Status</label><select id="lg-status"><option value="">Any status</option><option value="success">Success</option><option value="failed">Failed</option><option value="warning">Warning</option><option value="info">Info</option></select></div><div><label for="lg-role">Role</label><select id="lg-role"><option value="">Any role</option><option value="admin">Admin</option><option value="farmer">Farmer</option><option value="system">System</option><option value="anonymous">Anonymous</option></select></div><div><label for="lg-from">From</label><input id="lg-from" type="date"></div><div><label for="lg-to">To</label><input id="lg-to" type="date"></div><div class="acts"><button class="btn sm" type="submit">Apply</button><button class="btn sec sm" type="button" id="lg-reset">Reset</button></div></form>
+<div class="tw"><table><thead><tr><th>Date and time</th><th>User</th><th>Role</th><th>Module</th><th>Action</th><th>Description</th><th>Status</th></tr></thead><tbody id="lg-body"><tr><td colspan="7" class="empty">Loading...</td></tr></tbody></table></div>
+<div class="pager"><span id="lg-count"></span><span class="acts"><button class="btn sec sm" type="button" id="lg-prev">Previous</button><button class="btn sec sm" type="button" id="lg-next">Next</button></span></div></div></section><div class="a11y"><div class="ib" style="color:#1d4ed8" aria-hidden="true"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="4" r="1"/><path d="m18 19 1-7-6 1"/><path d="m5 8 3-3 5.5 3-2.36 3.5"/><path d="M4.24 14.5a5 5 0 0 0 6.88 6"/><path d="M13.76 17.5a5 5 0 0 0-6.88-6"/></svg></div><div><h4>Accessibility Support</h4><p>Important information uses text labels, icons, and status indicators so the interface does not rely on color alone.</p></div></div></main></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+// ═══════════════ SwineGuard dashboard — UI logic ═══════════════
+// Data flow is unchanged from the original UI:
+//   GET /api/data       (every 1 s)  -> live sensor + ML values
+//   GET /api/analytics  (every 5 s)  -> correlation insights
+//   GET /video_feed                  -> MJPEG webcam stream
+var ICONS = {"pig":"<circle cx=\"12\" cy=\"13\" r=\"7\"/><path d=\"M6.6 8.2 5 4l4 2M17.4 8.2 19 4l-4 2\"/><ellipse cx=\"12\" cy=\"15.2\" rx=\"3\" ry=\"2\"/><path d=\"M11 15.2h.01M13 15.2h.01M9 11.2h.01M15 11.2h.01\"/>","thermometer":"<path d=\"M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z\"/>","wind":"<path d=\"M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2\"/><path d=\"M9.6 4.6A2 2 0 1 1 11 8H2\"/><path d=\"M12.6 19.4A2 2 0 1 0 14 16H2\"/>","activity":"<polyline points=\"22 12 18 12 15 21 9 3 6 12 2 12\"/>","camera":"<path d=\"M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z\"/><circle cx=\"12\" cy=\"13\" r=\"3\"/>","layout":"<rect x=\"3\" y=\"3\" width=\"7\" height=\"9\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"5\"/><rect x=\"14\" y=\"12\" width=\"7\" height=\"9\"/><rect x=\"3\" y=\"16\" width=\"7\" height=\"5\"/>","history":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/><path d=\"M12 7v5l4 2\"/>","clock":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><polyline points=\"12 6 12 12 16 14\"/>","chart":"<path d=\"M3 3v18h18\"/><path d=\"m19 9-5 5-4-4-3 3\"/>","check-circle":"<path d=\"M22 11.08V12a10 10 0 1 1-5.93-9.14\"/><polyline points=\"22 4 12 14.01 9 11.01\"/>","check":"<polyline points=\"20 6 9 17 4 12\"/>","alert-triangle":"<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"/><path d=\"M12 9v4\"/><path d=\"M12 17h.01\"/>","alert-circle":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><line x1=\"12\" y1=\"8\" x2=\"12\" y2=\"12\"/><line x1=\"12\" y1=\"16\" x2=\"12.01\" y2=\"16\"/>","x-circle":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m15 9-6 6\"/><path d=\"m9 9 6 6\"/>","circle":"<circle cx=\"12\" cy=\"12\" r=\"9\"/>","search":"<circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.3-4.3\"/>","hourglass":"<path d=\"M5 22h14\"/><path d=\"M5 2h14\"/><path d=\"M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22\"/><path d=\"M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2\"/>","moon":"<path d=\"M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z\"/>","zap":"<polygon points=\"13 2 3 14 12 14 11 22 21 10 12 10 13 2\"/>","battery":"<rect x=\"2\" y=\"7\" width=\"16\" height=\"10\" rx=\"2\"/><line x1=\"22\" y1=\"11\" x2=\"22\" y2=\"13\"/><line x1=\"6\" y1=\"11\" x2=\"6\" y2=\"13\"/>","link":"<path d=\"M9 17H7A5 5 0 0 1 7 7h2\"/><path d=\"M15 7h2a5 5 0 1 1 0 10h-2\"/><line x1=\"8\" y1=\"12\" x2=\"16\" y2=\"12\"/>","trending-up":"<polyline points=\"22 7 13.5 15.5 8.5 10.5 2 17\"/><polyline points=\"16 7 22 7 22 13\"/>","file":"<path d=\"M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z\"/><polyline points=\"14 2 14 8 20 8\"/><line x1=\"16\" y1=\"13\" x2=\"8\" y2=\"13\"/><line x1=\"16\" y1=\"17\" x2=\"8\" y2=\"17\"/>","ruler":"<path d=\"M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z\"/><path d=\"m14.5 12.5 2-2\"/><path d=\"m11.5 9.5 2-2\"/><path d=\"m8.5 6.5 2-2\"/><path d=\"m17.5 15.5 2-2\"/>","eye":"<path d=\"M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>","radio":"<path d=\"M4.9 19.1C1 15.2 1 8.8 4.9 4.9\"/><path d=\"M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/><path d=\"M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5\"/><path d=\"M19.1 4.9C23 8.8 23 15.1 19.1 19\"/>","log-out":"<path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\"/><polyline points=\"16 17 21 12 16 7\"/><line x1=\"21\" y1=\"12\" x2=\"9\" y2=\"12\"/>","user":"<path d=\"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2\"/><circle cx=\"12\" cy=\"7\" r=\"4\"/>","accessibility":"<circle cx=\"16\" cy=\"4\" r=\"1\"/><path d=\"m18 19 1-7-6 1\"/><path d=\"m5 8 3-3 5.5 3-2.36 3.5\"/><path d=\"M4.24 14.5a5 5 0 0 0 6.88 6\"/><path d=\"M13.76 17.5a5 5 0 0 0-6.88-6\"/>"};
+var IBC = {"#dbeafe":"#1d4ed8","#dcfce7":"#15803d","#fef3c7":"#b45309","#fee2e2":"#b91c1c","#ede9fe":"#6d28d9"};
+function ic(n, s) {
+  s = s || 16;
+  return '<svg class="ico" width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[n] || "") + '</svg>';
+}
+var PAGES = ["overview", "activity", "thermal", "ammonia", "pigs", "history", "analytics", "notifications", "users", "logs"];
+var TITLES = {overview: "Overview", activity: "Activity Tracker", thermal: "Thermal Camera",
+              ammonia: "Ammonia Sensor", pigs: "Pig Status", history: "History Log", analytics: "Analytics",
+              notifications: "Notifications", users: "Users", logs: "Activity Logs"};
+
+var STATE_META = {
+  "ACTIVE":     {icon: "zap", cls: "s-active", color: "#16a34a", label: "Active"},
+  "SLEEPING":   {icon: "moon", cls: "s-sleep",  color: "#1d4ed8", label: "Sleeping"},
+  "DEEP_SLEEP": {icon: "moon", cls: "s-sleep",  color: "#1d4ed8", label: "Deep sleep"},
+  "LETHARGIC":  {icon: "battery", cls: "s-leth",   color: "#b45309", label: "Lethargic"},
+  "FEVER":      {icon: "thermometer", cls: "s-fever",  color: "#b91c1c", label: "Fever"},
+  "NO_PIG":     {icon: "search", cls: "",         color: "#6b7280", label: "No pig"}
+};
+
+var histLog = [];            // client-side reading log (history tab / CSV export)
+var actTimeline = [];        // activity timeline events
+var lastActivityState = null;
+var lastLoggedTs = null;
+var seeded = false;
+var lastData = null;
+var currentPage = "overview";
+var fetching = false;
+
+// ─── small helpers ───────────────────────────────────────────────────────────
+function $(id) { return document.getElementById(id); }
+function setText(id, v) { var e = $(id); if (e) e.textContent = v; }
+function setHTML(id, v) { var e = $(id); if (e) e.innerHTML = v; }
+function setColor(id, c) { var e = $(id); if (e) e.style.color = c || ""; }
+function setPill(id, cls, text) { var e = $(id); if (e) { e.className = "pill " + cls; e.innerHTML = text; } }
+function num(v, d) { return (typeof v === "number" && isFinite(v)) ? v : (d === undefined ? 0 : d); }
+function esc(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+function pad2(n) { return (n < 10 ? "0" : "") + n; }
+
+function parseTs(ts) {
+  var m = /^(\d{4})-(\d\d)-(\d\d)[ T](\d\d):(\d\d):(\d\d)/.exec(ts || "");
+  return m ? new Date(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +m[6]) : new Date();
+}
+function fmtDate(d) { return d.toLocaleDateString(undefined, {month: "short", day: "2-digit", year: "numeric"}); }
+function fmtTime(d) { return d.toLocaleTimeString(); }
+
+function statusMeta(s) {
+  if (s === "FEVER")    return {cls: "pr", icon: "alert-circle",   label: ic("alert-circle", 12) + " Fever",    tone: "danger",  color: "#b91c1c", word: "Fever"};
+  if (s === "ELEVATED") return {cls: "pa", icon: "alert-triangle", label: ic("alert-triangle", 12) + " Elevated", tone: "warning", color: "#b45309", word: "Elevated"};
+  if (s === "NO_PIG")   return {cls: "pn", icon: "circle",         label: ic("circle", 12) + " No pig",   tone: "info",    color: "#475569", word: "No pig"};
+  return {cls: "pg", icon: "check", label: ic("check", 12) + " Normal", tone: "success", color: "#16a34a", word: "Normal"};
+}
+function nh3Meta(v) {   // same thresholds as before: 25 warning, 35 danger
+  if (v >= 35) return {cls: "pr", icon: "alert-circle",   label: ic("alert-circle", 12) + " Danger",  color: "#b91c1c", word: "Danger"};
+  if (v >= 25) return {cls: "pa", icon: "alert-triangle", label: ic("alert-triangle", 12) + " Warning", color: "#b45309", word: "Warning"};
+  return {cls: "pg", icon: "check", label: ic("check", 12) + " Safe", color: "#16a34a", word: "Safe"};
+}
+function lbl(icon, text) { return ic(icon, 12) + " " + text; }
+function getStateMeta(s) {
+  return STATE_META[s] || {icon: "pig", cls: "", color: "#111827", label: s || "--"};
+}
+
+// ─── navigation (sidebar, hash based so refresh keeps the page) ──────────────
+var CAMS = {
+  overview: {img: "ov-cam-img",  ph: "ov-cam-ph",  st: "ov-cam-status"},
+  activity: {img: "act-cam-img", ph: "act-cam-ph", st: "cam-detail-status"},
+  thermal:  {img: "cam-img",     ph: "cam-ph",     st: "cam-status"}
+};
+var camActive = {overview: false, activity: false, thermal: false};
+var camTimer = {};
+
+function startCam(key, retry) {
+  var c = CAMS[key], img = $(c.img);
+  if (!img) return;
+  camActive[key] = true;
+  if (img.getAttribute("src")) return;
+  img.onload = function () { setText(c.st, "Live stream connected"); };
+  img.onerror = function () {
+    img.style.display = "none";
+    $(c.ph).style.display = "block";
+    setText(c.st, "Camera offline — retrying...");
+    clearTimeout(camTimer[key]);
+    camTimer[key] = setTimeout(function () {
+      img.removeAttribute("src");
+      if (camActive[key]) startCam(key, true);
+    }, 5000);
+  };
+  setText(c.st, "Connecting to camera...");
+  $(c.ph).style.display = "none";
+  img.style.display = "block";
+  img.src = "/video_feed" + (retry ? "?r=" + Date.now() : "");
+}
+function stopCam(key) {
+  var c = CAMS[key], img = $(c.img);
+  camActive[key] = false;
+  clearTimeout(camTimer[key]);
+  if (!img) return;
+  img.onload = null; img.onerror = null;
+  img.removeAttribute("src");
+  img.style.display = "none";
+  $(c.ph).style.display = "block";
+  setText(c.st, "Stream paused while this tab is closed");
+}
+
+function route() {
+  var id = (location.hash || "").replace("#", "");
+  if (PAGES.indexOf(id) < 0) id = "overview";
+  if (!IS_ADMIN && (id === "users" || id === "logs")) id = "overview";   // administrator pages
+  currentPage = id;
+  PAGES.forEach(function (p) {
+    $("page-" + p).classList.toggle("on", p === id);
+    var n = $("nav-" + p);
+    n.classList.toggle("on", p === id);
+    if (p === id) n.setAttribute("aria-current", "page"); else n.removeAttribute("aria-current");
+  });
+  applyTitle();
+  // only stream the webcam while one of its tabs is open (saves Raspberry Pi bandwidth/CPU)
+  ["overview", "activity", "thermal"].forEach(function (k) { if (id === k) startCam(k); else stopCam(k); });
+  window.scrollTo(0, 0);
+  if (id === "history") { histEnter(); renderHistory(); }
+  if (id === "notifications") loadNotifPage(false);
+  if (id === "users") loadUsers();
+  if (id === "logs") initLogs();
+  if (lastData) renderPage(id, derive(lastData));
+}
+window.addEventListener("hashchange", route);
+
+// ─── clock + connection indicator ────────────────────────────────────────────
+function clk() {
+  var n = new Date();
+  setText("clk", n.toLocaleDateString(undefined, {month: "long", day: "numeric", year: "numeric"}) +
+                 " · " + n.toLocaleTimeString());
+}
+function setConn(ok) {
+  var l = $("live");
+  if (!l) return;
+  l.className = "live" + (ok ? "" : " off");
+  setText("live-txt", ok ? "Live Monitoring" : "Disconnected");
+}
+// ─── login: send the visitor to the sign-in page when the session is missing/expired ───
+function goLogin() { location.href = "/login"; }
+function logout() {
+  fetch("/logout", {method: "POST", headers: {"X-CSRF-Token": (window.SG && window.SG.csrf) || ""}}).catch(function () {}).then(goLogin);
+}
+function toast(msg) {
+  var t = $("toast");
+  t.textContent = msg;
+  t.className = "toast show";
+  clearTimeout(toast._t);
+  toast._t = setTimeout(function () { t.className = "toast"; }, 2600);
+}
+
+// ─── thermal heatmap (same colour map as before) ─────────────────────────────
+function tColor(t) {
+  var r = Math.max(0, Math.min(1, (t - 25) / 17));
+  var s = [[0, 33, 102, 172], [.25, 77, 172, 38], [.5, 255, 255, 191], [.75, 244, 165, 130], [1, 178, 24, 43]];
+  var lo = s[0], hi = s[s.length - 1];
+  for (var i = 0; i < s.length - 1; i++) {
+    if (r >= s[i][0] && r <= s[i + 1][0]) { lo = s[i]; hi = s[i + 1]; break; }
+  }
+  var f = hi[0] === lo[0] ? 0 : (r - lo[0]) / (hi[0] - lo[0]);
+  return [lo[1] + (hi[1] - lo[1]) * f, lo[2] + (hi[2] - lo[2]) * f, lo[3] + (hi[3] - lo[3]) * f].map(Math.round);
+}
+
+function drawThermal(id, phId, frame) {
+  var c = $(id), ph = $(phId);
+  if (!c) return;
+  if (!frame || !frame.length) { if (ph) ph.style.display = "flex"; return; }
+  if (ph) ph.style.display = "none";
+  var ctx = c.getContext("2d");
+  var W = c.width, H = c.height, rows = frame.length, cols = frame[0].length;
+  var cw = W / cols, ch = H / rows;
+  var maxT = -1e9, mr = 0, mc = 0;
+  ctx.clearRect(0, 0, W, H);
+  for (var r = 0; r < rows; r++) {
+    for (var col = 0; col < cols; col++) {
+      var t = frame[r][col];
+      if (t > maxT) { maxT = t; mr = r; mc = col; }
+      var rgb = tColor(t);
+      ctx.fillStyle = "rgb(" + rgb[0] + "," + rgb[1] + "," + rgb[2] + ")";
+      ctx.fillRect(Math.round(col * cw), Math.round(r * ch), Math.ceil(cw) + 1, Math.ceil(ch) + 1);
+    }
+  }
+  // mark the hottest pixel (real position from the sensor frame)
+  var bx = Math.max(0, (mc - 1) * cw), by = Math.max(0, (mr - 1) * ch);
+  ctx.lineWidth = Math.max(2, W / 200);
+  ctx.strokeStyle = "#ffffff";
+  ctx.strokeRect(bx, by, cw * 3, ch * 3);
+  var fs = Math.max(11, Math.round(W / 36));
+  var label = maxT.toFixed(1) + "\u00b0C";
+  ctx.font = "700 " + fs + "px Arial, sans-serif";
+  var tw = ctx.measureText(label).width + 12;
+  var lx = Math.min(Math.max(0, bx), W - tw);
+  var ly = by - fs - 8 >= 0 ? by - fs - 8 : by + ch * 3 + 4;
+  ctx.fillStyle = "rgba(15,23,42,.8)";
+  ctx.fillRect(lx, ly, tw, fs + 8);
+  ctx.fillStyle = "#ffffff";
+  ctx.textBaseline = "middle";
+  ctx.fillText(label, lx + 6, ly + (fs + 8) / 2);
+}
+
+// ─── SVG line chart (no external library needed) ─────────────────────────────
+function lineChart(id, series, o) {
+  var el = $(id);
+  if (!el) return;
+  o = o || {};
+  var n = 0;
+  series.forEach(function (s) { if (s.data.length > n) n = s.data.length; });
+  if (n < 2) { el.innerHTML = '<div class="empty">Collecting data… the chart appears after a few readings.</div>'; return; }
+  var W = o.wide ? 1100 : 600, H = 210, L = 46, R = 14, T = 14, B = 28, iw = W - L - R, ih = H - T - B;
+  var min = o.min, max = o.max;
+  if (min === undefined || max === undefined) {
+    var lo = Infinity, hi = -Infinity;
+    series.forEach(function (s) { s.data.forEach(function (v) { if (v < lo) lo = v; if (v > hi) hi = v; }); });
+    if (lo === hi) { lo -= 1; hi += 1; }
+    var pad = (hi - lo) * 0.15;
+    if (min === undefined) min = lo - pad;
+    if (max === undefined) max = hi + pad;
+  }
+  var dec = o.dec || 0;
+  function X(i) { return L + i * iw / (n - 1); }
+  function Y(v) { return T + ih - (v - min) / (max - min) * ih; }
+  var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(o.label || "Trend chart") + '">';
+  for (var k = 0; k < 5; k++) {
+    var val = min + (max - min) * k / 4, y = Y(val).toFixed(1);
+    s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y + '" y2="' + y + '" stroke="#eef2f7"/>';
+    s += '<text x="' + (L - 8) + '" y="' + (+y + 4) + '" font-size="11" fill="#6b7280" text-anchor="end">' + val.toFixed(dec) + '</text>';
+  }
+  (o.lines || []).forEach(function (ln) {
+    if (ln.v < min || ln.v > max) return;
+    var y = Y(ln.v).toFixed(1);
+    s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y + '" y2="' + y + '" stroke="' + ln.color + '" stroke-width="1.5" stroke-dasharray="5 4"/>';
+    s += '<text x="' + (L + 6) + '" y="' + (+y - 4) + '" font-size="10" fill="' + ln.color + '" text-anchor="start">' + esc(ln.label) + '</text>';
+  });
+  series.forEach(function (se) {
+    var pts = se.data.map(function (v, i) { return X(i).toFixed(1) + "," + Y(v).toFixed(1); }).join(" ");
+    s += '<polyline points="' + pts + '" fill="none" stroke="' + se.color + '" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>';
+    if (se.data.length <= 30) {
+      se.data.forEach(function (v, i) {
+        s += '<circle cx="' + X(i).toFixed(1) + '" cy="' + Y(v).toFixed(1) + '" r="3.5" fill="#fff" stroke="' + se.color + '" stroke-width="2"/>';
+      });
+    } else {
+      var li = se.data.length - 1;
+      s += '<circle cx="' + X(li).toFixed(1) + '" cy="' + Y(se.data[li]).toFixed(1) + '" r="4.5" fill="#fff" stroke="' + se.color + '" stroke-width="2.5"/>';
+    }
+  });
+  var lb = o.labels || [];
+  if (lb.length) {
+    [0, Math.floor((lb.length - 1) / 2), lb.length - 1].forEach(function (i, j) {
+      var anchor = j === 0 ? "start" : j === 2 ? "end" : "middle";
+      var x = j === 0 ? L : j === 2 ? W - R : X(i);
+      s += '<text x="' + x + '" y="' + (H - 6) + '" font-size="11" fill="#6b7280" text-anchor="' + anchor + '">' + esc(lb[i]) + '</text>';
+    });
+  }
+  el.innerHTML = s + "</svg>";
+}
+
+// ─── derive display values from one /api/data payload ────────────────────────
+function derive(d) {
+  var v = {};
+  v.started = !!(d.timestamp && d.timestamp !== "--");
+  v.max = num(d.max_temp); v.avg = num(d.avg_temp); v.min = num(d.min_temp);
+  v.risk = num(d.fever_risk);
+  v.delta = typeof d.surface_delta === "number" ? d.surface_delta : null;   // C above this pen's own normal
+  v.bstate = d.baseline_state || "";
+  v.bnote = d.baseline_note || "";
+  v.status = d.status || "NORMAL";
+  v.trend = d.trend || "Stable";
+  v.zone = d.hot_zone || "--";
+  v.nh3 = (d.nh3_ppm !== undefined && d.nh3_ppm !== null) ? Math.round(d.nh3_ppm) : null;
+  v.pigStatus = d.pig_status || "--";
+  v.pigConf = d.pig_confidence !== undefined ? d.pig_confidence : 0;
+  v.actState = d.activity_state || "ACTIVE";
+  v.actScore = num(d.activity_score);
+  v.actPct = Math.round(v.actScore * 100);
+  v.actLevel = d.activity || "--";
+  v.nh3Status = d.nh3_status || "--";
+  v.pir = d.pir_states || null;
+  v.frame = (d.frame && d.frame.length) ? d.frame : null;
+  v.hist = d.history || [];
+  v.timestamp = d.timestamp || "--";
+  v.sm = statusMeta(v.status);
+
+  return v;
+}
+
+function chartLabels(h) {
+  return h.map(function (e) { return (e.timestamp || "").slice(11, 19); });
+}
+
+// ─── activity helpers (same wording as before) ───────────────────────────────
+function interpretState(state, score, maxTemp, nh3) {
+  if (!state) return "Waiting for sensor data...";
+  var m = {
+    "ACTIVE":     "Pig is moving normally. Activity score " + score + " indicates healthy movement in the pen.",
+    "SLEEPING":   "Pig is resting. Temperature (" + maxTemp + "\u00b0C) and ammonia (" + nh3 + " ppm) are normal — this is natural behaviour.",
+    "DEEP_SLEEP": "Pig is in deep rest. Very little movement detected. Temperature and environment are normal.",
+    "LETHARGIC":  "Pig is abnormally inactive. Temperature " + maxTemp + "\u00b0C or ammonia " + nh3 + " ppm may be causing distress. Inspect the pen.",
+    "NO_PIG":     "No pig detected in thermal frame. Check sensor alignment or if pigs have moved to another area."
+  };
+  return m[state] || "State: " + state;
+}
+
+function trackActivity(v) {
+  if (v.actState !== lastActivityState) {
+    var meta = getStateMeta(v.actState);
+    var msg = meta.label + " — score " + v.actPct + "%, temp " + v.max + "\u00b0C";
+    if (v.status !== "NORMAL" && v.status !== "NO_PIG" && v.status !== "HEALTHY") msg += " — health: " + v.status;
+    actTimeline.unshift({time: new Date().toLocaleTimeString(), msg: msg, color: meta.color});
+    if (actTimeline.length > 20) actTimeline.pop();
+    lastActivityState = v.actState;
+  }
+}
+
+// ─── history log (client side, same behaviour + seeded from server history) ──
+function seedHistory(d) {
+  var h = d.history || [];
+  h.slice(-51, -1).forEach(function (e) {
+    var t = parseTs(e.timestamp);
+    histLog.push({date: fmtDate(t), time: fmtTime(t), max: e.max_temp, avg: e.avg_temp,
+                  nh3: e.nh3_ppm !== undefined ? Math.round(e.nh3_ppm) : null, risk: e.fever_risk,
+                  zone: e.hot_zone, activity: "--", status: e.status});
+  });
+}
+function logEntry(v) {
+  var t = parseTs(v.timestamp);
+  histLog.push({date: fmtDate(t), time: fmtTime(t), max: v.max, avg: v.avg, nh3: v.nh3,
+                risk: v.risk, zone: v.zone, activity: v.actState, status: v.status});
+  if (histLog.length > 50) histLog.shift();
+}
+
+function logExport() { api("POST", "/api/activity/report-export").catch(function () {}); }
+function exportReport() {
+  if (currentPage === "history" && hist.mode === "saved" && hist.date && hist.available) {
+    logExport();
+    window.location.href = "/api/history?date=" + encodeURIComponent(hist.date) + "&format=csv";
+    toast("Downloading all saved readings for " + hist.date);
+    return;
+  }
+  if (!histLog.length) { toast("No readings logged yet — try again in a moment."); return; }
+  var rows = [["Date", "Time", "Max Temp (C)", "Avg Temp (C)", "Ammonia (ppm)", "Fever Risk (%)", "Hot Zone", "Activity", "Status"]];
+  histLog.forEach(function (h) {
+    rows.push([h.date, h.time, h.max, h.avg, h.nh3 === null ? "" : h.nh3, h.risk, h.zone, getStateMeta(h.activity).label, h.status]);
+  });
+  var csv = rows.map(function (r) {
+    return r.map(function (c) { return '"' + String(c).replace(/"/g, '""') + '"'; }).join(",");
+  }).join("\r\n");
+  var n = new Date();
+  var name = "swineguard_report_" + n.getFullYear() + pad2(n.getMonth() + 1) + pad2(n.getDate()) + "_" +
+             pad2(n.getHours()) + pad2(n.getMinutes()) + pad2(n.getSeconds()) + ".csv";
+  logExport();
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv], {type: "text/csv;charset=utf-8"}));
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  toast("Report downloaded: " + name);
+}
+
+// ─── insights & recommendations (same text and thresholds as the Telegram alerts) ──
+var REC = {
+  fever: {title: "Fever recommendations", items: [
+    {h: "Isolate immediately", t: "Separate pig from herd into quarantine. Reduces pathogen transmission.", r: "Laanen et al., 34"},
+    {h: "Call veterinarian", t: "Early treatment during febrile stage improves recovery outcomes.", r: "Loving et al., 39"},
+    {h: "Supportive care", t: "Provide clean water and electrolytes. Give easily digestible feed. NSAIDs under vet supervision for fever.", r: "Pensaert and Vandeputte, 40"},
+    {h: "Disinfect after recovery", t: "Clean quarantine area and all equipment with virucidal agents.", r: "Dewulf et al., 35"},
+    {h: "Check vaccination", t: "Review H1N1, H1N2, H3N2 vaccine program.", r: "Crisci et al., 41"},
+    {h: "Report if zoonotic", t: "Report to animal health authorities.", r: "WOAH, 31"}]},
+  ammonia: {title: "Ammonia recommendations", items: [
+    {h: "Increase ventilation now", t: "Open vents and activate exhaust fans. Most effective NH3 control method.", r: "Donham, 33"},
+    {h: "Remove manure and waste", t: "Clean pens, drains, and storage areas. Twice-daily cleaning reduces NH3 by 40%.", r: "Philippe and Nicks, 42"},
+    {h: "Reduce stocking density", t: "Overcrowding increases ammonia buildup.", r: "Donham, 33"},
+    {h: "Review dietary protein", t: "Optimize feed protein to reduce nitrogen excretion.", r: "Zhuang et al., 24"},
+    {h: "Veterinary check of herd", t: "Prolonged exposure increases risk of swine influenza and Mycoplasma.", r: "Liu et al., 23"}]},
+  activity: {title: "Activity recommendations", note: "Reduced activity may appear 24-48 hrs before clinical symptoms. [Gonzalez, 25]", items: [
+    {h: "Observe behavior", t: "Check: feeding, water intake, posture, social interaction, respiratory rate.", r: "Fraser et al., 32"},
+    {h: "Physical inspection", t: "Check for: respiratory distress, nasal discharge, conjunctivitis, lameness.", r: "Ni et al., 14"},
+    {h: "Veterinary evaluation", t: "Low activity + reduced feed intake is high-risk. Contact vet promptly.", r: "Gonzalez-Sanchez et al., 25"},
+    {h: "Isolate if disease confirmed", t: "Minimize transmission to herd.", r: "Dewulf and Van Immerseel, 35"}]}
+};
+var COMBOS = {
+  all_critical:     {pill: "pr", icon: "alert-circle",   label: "Critical", title: "Critical alert — all indicators at risk",
+                     text: "Temperature, ammonia and activity are all abnormal. This is the highest risk condition. Immediate action required.", groups: ["fever", "ammonia", "activity"]},
+  fever_ammonia:    {pill: "pr", icon: "alert-circle",   label: "Alert", title: "High temperature + high ammonia",
+                     text: "Fever and high ammonia detected together. High ammonia weakens respiratory defenses and worsens fever-related illness. [Liu et al., 23]", groups: ["fever", "ammonia"]},
+  fever_activity:   {pill: "pr", icon: "alert-circle",   label: "Alert", title: "High temperature + low activity",
+                     text: "Fever and abnormal activity detected. Low activity during fever strongly indicates active disease onset. Urgent action needed. [Schaefer et al., 15], [Gonzalez, 25]", groups: ["fever", "activity"]},
+  ammonia_activity: {pill: "pa", icon: "alert-triangle", label: "Alert", title: "High ammonia + low activity",
+                     text: "High ammonia and low activity detected. No fever yet, but this combination suggests early respiratory stress or disease onset. Monitor temperature closely. [Liu et al., 23], [Gonzalez, 25]", groups: ["ammonia", "activity"]},
+  fever_only:       {pill: "pr", icon: "alert-circle",   label: "Fever alert", title: "High temperature only",
+                     text: "Only body temperature is elevated. Ammonia and activity are normal. Focus on fever management.", groups: ["fever"]},
+  ammonia_only:     {pill: "pa", icon: "alert-triangle", label: "Ammonia alert", title: "High ammonia only",
+                     text: "Only ammonia is elevated. No fever detected. Focus on air quality.", groups: ["ammonia"]},
+  activity_only:    {pill: "pa", icon: "alert-triangle", label: "Activity alert", title: "Abnormal activity only",
+                     text: "Only activity is abnormal. Could be an early disease sign or stress. Monitor closely. [Gonzalez-Sanchez, 25]", groups: ["activity"]}
+};
+
+function insightChip(label, value, bad, okWord, badWord) {
+  return '<div class="chip"><span>' + label + '</span><b>' + value + '</b><span class="pill ' + (bad ? "pr" : "pg") + '">' +
+    ic(bad ? "alert-circle" : "check", 12) + " " + (bad ? badWord : okWord) + '</span></div>';
+}
+
+function renderInsights(v, d) {
+  // same alert conditions as send_telegram_alert() in cloud.py
+  var nh3Raw = typeof d.nh3_ppm === "number" ? d.nh3_ppm : 0;
+  var sleeping = v.actState === "SLEEPING" || v.actState === "DEEP_SLEEP";
+  var feverA = v.status === "FEVER" || v.status === "ELEVATED";
+  var nh3A = nh3Raw >= 25;
+  var actA = v.actScore <= 0.4 && !sleeping;      // low activity is expected while sleeping
+  var key = feverA && nh3A && actA ? "all_critical" : feverA && nh3A ? "fever_ammonia" : feverA && actA ? "fever_activity" :
+            nh3A && actA ? "ammonia_activity" : feverA ? "fever_only" : nh3A ? "ammonia_only" : actA ? "activity_only" : null;
+
+  var chips = insightChip("Temperature", v.max + "\u00b0C", feverA, "Normal", "High") +
+              insightChip("Ammonia", (v.nh3 === null ? "--" : v.nh3) + " ppm", nh3A, "Safe", "High") +
+              insightChip("Activity", v.actPct + "%", actA, sleeping ? "Resting" : "Normal", "Low");
+  setHTML("ins-chips", chips);
+
+  var c = key ? COMBOS[key] : null;
+  var groups = "";
+  if (v.pigStatus === "NO_PIG_DETECTED") {
+    setPill("ins-pill", "pn", lbl("circle", "Paused"));
+    setText("ins-title", "No pig detected");
+    setText("ins-text", "Recommendations appear when a pig is detected in the thermal frame, the same rule the Telegram alerts follow.");
+  } else if (!c) {
+    setPill("ins-pill", "pg", lbl("check", "All clear"));
+    setText("ins-title", "All indicators are within the normal range");
+    setText("ins-text", "No action needed. Alert thresholds: temperature 40.5\u00b0C or an elevated/fever status, ammonia 25 ppm, activity score 0.4 or lower.");
+  } else {
+    setPill("ins-pill", c.pill, lbl(c.icon, c.label));
+    setText("ins-title", c.title);
+    setText("ins-text", key === "all_critical"
+      ? "All three indicators are abnormal: temperature " + v.max + "\u00b0C, ammonia " + (v.nh3 === null ? "--" : v.nh3) + " ppm, activity " + v.actPct + "%. This is the highest risk condition. Immediate action required."
+      : c.text);
+    c.groups.forEach(function (g) {
+      var r = REC[g];
+      groups += '<div class="card"><b class="ct">' + r.title + '</b>' + (r.note ? '<p class="recnote">' + esc(r.note) + '</p>' : "") + '<div class="recs">' +
+        r.items.map(function (it, i) {
+          return '<div class="rec"><span class="num">' + (i + 1) + '</span><div><b>' + esc(it.h) + '</b><span>' + esc(it.t) + '</span><em>Ref: ' + esc(it.r) + '</em></div></div>';
+        }).join("") + '</div></div>';
+    });
+  }
+  setHTML("ins-groups", groups);
+  $("ins-groups").className = "grid " + (c && c.groups.length === 3 ? "c3" : "c2");
+  $("ins-sleep").style.display = sleeping ? "block" : "none";
+}
+
+// ─── page renderers ──────────────────────────────────────────────────────────
+function renderPage(id, v) {
+  if (!v.started) {   // before the first sensor reading: show waiting messages only, no fake zeros
+    if (id === "overview") { $("abar").className = "alert info"; setText("amsg", "System starting — waiting for the first sensor reading..."); }
+    else if (id === "activity") { $("act-alert").className = "alert info"; setText("act-msg", "Waiting for activity data..."); }
+    else if (id === "history") { if (hist.mode === "live") renderHistory(); }
+    else if (id === "analytics") renderAnalytics(v);
+    return;
+  }
+  if (id === "overview") renderOverview(v);
+  else if (id === "activity") renderActivity(v);
+  else if (id === "thermal") renderThermal(v);
+  else if (id === "ammonia") renderAmmonia(v);
+  else if (id === "pigs") renderPigs(v);
+  else if (id === "history") { if (hist.mode === "live") renderHistory(); }
+  else if (id === "analytics") renderAnalytics(v);
+}
+
+function renderOverview(v) {
+  var msg = "";
+  if (v.status === "NO_PIG") msg = "No pig detected in thermal frame — waiting";
+  else if (v.status === "FEVER") msg = "Fever suspected — " + (v.bnote || ("surface " + v.max + "\u00b0C")) + " — check the pig with a thermometer now — Zone: " + v.zone;
+  else if (v.status === "ELEVATED") msg = "Elevated — " + (v.bnote || ("surface " + v.max + "\u00b0C")) + " — check this pig with a thermometer";
+  else msg = "All pigs healthy — Surface max: " + v.max + "\u00b0C" + (v.bstate === "LEARNING" ? " (learning normal temperature)" : (v.delta !== null ? " (" + (v.delta >= 0 ? "+" : "") + v.delta + "\u00b0C vs normal)" : "")) + " — Ammonia: " + (v.nh3 === null ? "--" : v.nh3) + " ppm";
+  $("abar").className = "alert " + v.sm.tone;
+  setText("amsg", msg);
+
+  var nm = v.nh3 === null ? null : nh3Meta(v.nh3);
+  var sm = getStateMeta(v.actState);
+  var pigTxt = v.pigStatus === "NO_PIG_DETECTED" ? "No pig" : v.pigStatus === "PIG_POSSIBLE" ? "Possible" : v.pigStatus === "PIG_DETECTED" ? "Detected" : "--";
+
+  setText("ov-max-val", v.max + "\u00b0C");
+  setPill("ov-max-pill", v.sm.cls, v.sm.label);
+  setText("ov-max-sub", "Highest temperature · Zone: " + v.zone);
+  setText("ov-nh3-val", v.nh3 === null ? "--" : v.nh3 + " ppm");
+  if (nm) setPill("ov-nh3-pill", nm.cls, nm.label);
+  setText("ov-act-val", sm.label);
+  setPill("ov-act-pill", sm.cls === "s-leth" ? "pa" : sm.cls === "s-fever" ? "pr" : sm.cls === "s-sleep" ? "pb" : "pg", lbl(sm.icon, "Score " + v.actPct + "%"));
+  setText("ov-pig-val", pigTxt);
+  setPill("ov-pig-pill", v.pigStatus === "PIG_DETECTED" ? "pg" : v.pigStatus === "PIG_POSSIBLE" ? "pa" : "pn", v.pigConf + "%");
+  setText("ov-pig-sub", "Pig detection · " + v.pigConf + "% confidence");
+
+  var cb = $("ov-cam-badge");
+  cb.textContent = v.sm.word + " · " + v.max + "\u00b0C";
+  cb.className = "cbadge" + (v.status === "FEVER" ? " warn" : "");
+
+  setText("kv-max", v.max + "\u00b0C"); setColor("kv-max", v.sm.tone === "success" ? "" : v.sm.color);
+  setText("kv-avg", v.avg + "\u00b0C");
+  setText("kv-nh3", v.nh3 === null ? "--" : v.nh3 + " ppm");
+  setText("kv-risk", v.risk + "%"); setColor("kv-risk", v.sm.tone === "success" ? "" : v.sm.color);
+  setText("kv-trend", v.trend);
+  setText("kv-zone", v.zone);
+  setText("kv-pig", pigTxt + (v.pigStatus === "--" ? "" : " (" + v.pigConf + "%)"));
+  setHTML("kv-state", ic(sm.icon, 14) + " " + sm.label); setColor("kv-state", sm.color);
+  setText("kv-act", v.actPct + "%");
+  setPill("kv-status", v.sm.cls, v.sm.label);
+
+  var pct = v.nh3 === null ? 0 : Math.min(100, v.nh3 / 50 * 100);
+  $("ov-ring").style.background = "conic-gradient(" + (nm ? nm.color : "#9ca3af") + " 0 " + pct + "%,#eef2f7 " + pct + "%)";
+  setText("ov-ring-val", v.nh3 === null ? "--" : v.nh3);
+  if (nm) setPill("ov-ring-pill", nm.cls, lbl(nm.icon, nm.word.toUpperCase()));
+
+  var h = v.hist.map(function (e) { return num(e.nh3_ppm); });
+  lineChart("chart-ov-nh3", [{data: h.slice(-40), color: "#4f46e5"}],
+            {min: 0, max: Math.max(60, Math.ceil(Math.max.apply(null, h.concat([0])) * 1.1 / 20) * 20),
+             labels: chartLabels(v.hist.slice(-40)), label: "Ammonia trend in ppm",
+             lines: [{v: 25, color: "#b45309", label: "25 warning"}, {v: 35, color: "#b91c1c", label: "35 danger"}]});
+  renderInsights(v, lastData);
+}
+
+function renderActivity(v) {
+  var al = $("act-alert"), m = $("act-msg");
+  if (!v.started) { al.className = "alert info"; m.textContent = "Waiting for activity data..."; }
+  else if (v.actState === "LETHARGIC" || v.status === "FEVER") { al.className = "alert danger"; m.textContent = "Pig appears lethargic or feverish — inspect immediately"; }
+  else if (v.actState === "SLEEPING" || v.actState === "DEEP_SLEEP") { al.className = "alert info"; m.textContent = "Pig is resting normally — activity score " + v.actPct + "%"; }
+  else if (v.pigStatus === "NO_PIG_DETECTED") { al.className = "alert warning"; m.textContent = "No pig detected in thermal frame"; }
+  else { al.className = "alert success"; m.textContent = "Pig active and healthy — activity score " + v.actPct + "%"; }
+
+  var meta = getStateMeta(v.actState);
+  var pigTxt = v.pigStatus === "PIG_DETECTED" ? "Yes" : v.pigStatus === "PIG_POSSIBLE" ? "Maybe" : "No";
+  var pigCol = v.pigStatus === "PIG_DETECTED" ? "#16a34a" : v.pigStatus === "PIG_POSSIBLE" ? "#b45309" : "#6b7280";
+  var scoreCol = v.actScore >= 0.6 ? "#16a34a" : v.actScore >= 0.25 ? "#1d4ed8" : "#b45309";
+
+  setText("ac-score-val", v.actPct + "%");
+  setPill("ac-score-pill", v.actScore >= 0.6 ? "pg" : v.actScore >= 0.25 ? "pb" : "pa", v.actScore >= 0.6 ? "High" : v.actScore >= 0.25 ? "Moderate" : "Low");
+  setText("ac-state-val", meta.label);
+  setPill("ac-state-pill", meta.cls === "s-leth" ? "pa" : meta.cls === "s-fever" ? "pr" : meta.cls === "s-sleep" ? "pb" : "pg", lbl(meta.icon, "State"));
+  setText("ac-pig-val", pigTxt);
+  setText("ac-pig-sub", "Pig detected · " + v.pigConf + "% confidence");
+  setText("ac-time-val", v.timestamp.slice(11, 19) || "--");
+
+  var cb = $("cam-state-badge");
+  cb.innerHTML = ic(meta.icon, 12) + " " + meta.label.toUpperCase();
+  cb.className = "cbadge" + (v.actState === "LETHARGIC" ? " warn" : "");
+
+  $("act-state-pill").className = "state " + meta.cls;
+  setText("act-state-val", meta.label); setColor("act-state-val", meta.color);
+  setHTML("act-state-icon", ic(meta.icon, 30)); setColor("act-state-icon", meta.color);
+  setText("act-score-pct", v.actPct + "%");
+  var bar = $("act-score-bar");
+  bar.style.width = v.actPct + "%"; bar.style.background = scoreCol;
+  setText("act-pig-det", pigTxt); setColor("act-pig-det", pigCol);
+  setText("act-pig-conf", v.pigConf + "%");
+  setText("act-level", v.actLevel);
+  setColor("act-level", v.actLevel === "HIGH" ? "#16a34a" : v.actLevel === "MODERATE" ? "#b45309" : "#1d4ed8");
+  setText("act-nh3-status", v.nh3Status);
+  setColor("act-nh3-status", v.nh3Status === "DANGER" ? "#b91c1c" : v.nh3Status === "WARNING" ? "#b45309" : "#16a34a");
+  setText("act-interpret", interpretState(v.started ? v.actState : null, v.actPct + "%", v.max, v.nh3 === null ? "--" : v.nh3));
+
+  // PIR motion zones (real data sent by the backend as pir_states)
+  var pirEl = $("pir-list");
+  var names = v.pir ? Object.keys(v.pir) : [];
+  if (!names.length) {
+    pirEl.innerHTML = '<div class="empty">No PIR motion data received yet.</div>';
+  } else {
+    var active = 0;
+    pirEl.innerHTML = names.map(function (k) {
+      var on = !!v.pir[k]; if (on) active++;
+      return '<div class="row"><span class="sd" style="background:' + (on ? "#16a34a" : "#9ca3af") + '"></span>' +
+        '<div class="t"><b>' + esc(k.replace("_", " ").replace(/^./, function (c) { return c.toUpperCase(); })) + '</b>' +
+        '<span>HC-SR501 PIR motion sensor</span></div>' +
+        '<span class="pill ' + (on ? "pg" : "pn") + '">' + (on ? lbl("check", "Motion detected") : lbl("circle", "No motion")) + '</span></div>';
+    }).join("");
+    setText("pir-count", active + " of " + names.length + " zones active");
+  }
+
+  lineChart("chart-activity", [{data: v.hist.map(function (e) { return Math.round(num(e.activity_score) * 100); }), color: "#4f46e5"}],
+            {min: 0, max: 100, wide: true, labels: chartLabels(v.hist), label: "Activity score trend in percent"});
+
+  if (!actTimeline.length) {
+    setHTML("act-timeline", '<div class="empty">No events yet...</div>');
+  } else {
+    setHTML("act-timeline", actTimeline.map(function (e) {
+      return '<div class="tlr"><span class="sd" style="background:' + e.color + '"></span><div class="tm">' + esc(e.time) + '</div><div class="ms">' + esc(e.msg) + '</div></div>';
+    }).join(""));
+  }
+}
+
+function renderThermal(v) {
+  setText("th-max-val", v.max + "\u00b0C");
+  setPill("th-max-pill", v.sm.cls, v.sm.label);
+  setText("th-max-sub", "Highest detected · Hot zone: " + v.zone);
+  var pigTxt = v.pigStatus === "NO_PIG_DETECTED" ? "No pig" : v.pigStatus === "PIG_POSSIBLE" ? "Possible" : v.pigStatus === "PIG_DETECTED" ? "Detected" : "--";
+  setText("th-pig-val", pigTxt);
+  setPill("th-pig-pill", v.pigStatus === "PIG_DETECTED" ? "pg" : v.pigStatus === "PIG_POSSIBLE" ? "pa" : "pn", v.pigConf + "%");
+  setText("th-sensor-val", v.frame ? "Online" : "Waiting");
+  setPill("th-sensor-pill", v.frame ? "pg" : "pa", v.frame ? lbl("check", "Online") : lbl("hourglass", "Waiting"));
+
+  drawThermal("tc2", "tc2-ph", v.frame);
+
+  setText("ds-zone", v.zone);
+  setText("ds-pig", pigTxt + (v.pigStatus === "--" ? "" : " (" + v.pigConf + "% confidence)"));
+  setText("ds-min", v.min + "\u00b0C");
+  setText("ds-avg", v.avg + "\u00b0C");
+  setText("ds-max", v.max + "\u00b0C");
+  setText("ds-scan", v.timestamp.slice(11, 19) || "--");
+  setPill("ds-status", v.sm.cls, v.sm.label);
+}
+
+function renderAmmonia(v) {
+  var h = v.hist.map(function (e) { return num(e.nh3_ppm); });
+  var cur = v.nh3;
+  var avg = h.length ? Math.round(h.reduce(function (a, b) { return a + b; }, 0) / h.length) : cur;
+  var peak = h.length ? Math.round(Math.max.apply(null, h)) : cur;
+  var nm = cur === null ? null : nh3Meta(cur);
+  setText("am-cur-val", cur === null ? "--" : cur + " ppm");
+  if (nm) setPill("am-cur-pill", nm.cls, nm.label);
+  setText("am-st-val", nm ? nm.word : "--");
+  if (nm) setPill("am-st-pill", nm.cls, nm.label);
+  setText("am-avg-val", avg === null ? "--" : avg + " ppm");
+  setText("am-avg-sub", "Average · last " + h.length + " readings");
+  setText("am-peak-val", peak === null ? "--" : peak + " ppm");
+  setPill("am-peak-pill", peak !== null && peak >= 35 ? "pr" : peak !== null && peak >= 25 ? "pa" : "pg", "Peak");
+  setText("am-peak-sub", "Peak · last " + h.length + " readings");
+
+  var pct = cur === null ? 0 : Math.min(100, cur / 50 * 100);
+  $("am-ring").style.background = "conic-gradient(" + (nm ? nm.color : "#9ca3af") + " 0 " + pct + "%,#eef2f7 " + pct + "%)";
+  setText("am-ring-val", cur === null ? "--" : cur);
+  if (nm) setPill("am-ring-pill", nm.cls, lbl(nm.icon, nm.word.toUpperCase()));
+
+  var top = Math.max(60, Math.ceil(Math.max.apply(null, h.concat([0])) * 1.1 / 20) * 20);
+  lineChart("chart-nh3", [{data: h.slice(-40), color: "#4f46e5"}],
+            {min: 0, max: top, labels: chartLabels(v.hist.slice(-40)), label: "Ammonia trend in ppm",
+             lines: [{v: 25, color: "#b45309", label: "25 warning"}, {v: 35, color: "#b91c1c", label: "35 danger"}]});
+
+  setText("am-last", v.timestamp.slice(11, 19) || "--");
+  setPill("am-sstatus", v.started ? "pg" : "pa", v.started ? lbl("check", "Online") : lbl("hourglass", "Waiting"));
+}
+
+function renderPigs(v) {
+  var nm = v.nh3 === null ? null : nh3Meta(v.nh3);
+  var sm = getStateMeta(v.actState);
+  var pigTxt = v.pigStatus === "NO_PIG_DETECTED" ? "No pig" : v.pigStatus === "PIG_POSSIBLE" ? "Possible" : v.pigStatus === "PIG_DETECTED" ? "Detected" : "--";
+
+  setText("ps-det-val", pigTxt);
+  setPill("ps-det-pill", v.pigStatus === "PIG_DETECTED" ? "pg" : v.pigStatus === "PIG_POSSIBLE" ? "pa" : "pn", v.pigConf + "%");
+  setText("ps-det-sub", "Pig detection · " + v.pigConf + "% confidence");
+  setText("ps-health-val", v.sm.word);
+  setPill("ps-health-pill", v.sm.cls, v.sm.label);
+  setText("ps-health-sub", "Health status · ML fever risk " + v.risk + "%");
+  setText("ps-act-val", sm.label);
+  setPill("ps-act-pill", sm.cls === "s-leth" ? "pa" : sm.cls === "s-fever" ? "pr" : sm.cls === "s-sleep" ? "pb" : "pg", lbl(sm.icon, "Score " + v.actPct + "%"));
+  setText("ps-air-val", v.nh3 === null ? "--" : v.nh3 + " ppm");
+  if (nm) setPill("ps-air-pill", nm.cls, nm.label);
+
+  setText("ps-max", v.max + "\u00b0C"); setColor("ps-max", v.sm.tone === "success" ? "" : v.sm.color);
+  setText("ps-avg", v.avg + "\u00b0C");
+  setText("ps-risk", v.risk + "%");
+  setText("ps-trend", v.trend);
+  setText("ps-zone", v.zone);
+  setText("ps-level", v.actLevel === "--" ? "--" : v.actLevel.charAt(0) + v.actLevel.slice(1).toLowerCase());
+
+  var last = null;
+  for (var i = histLog.length - 1; i >= 0; i--) {
+    if (histLog[i].status === "FEVER" || histLog[i].status === "ELEVATED") { last = histLog[i]; break; }
+  }
+  if (last) {
+    var lm = statusMeta(last.status);
+    setPill("pa-pill", lm.cls, lm.label);
+    setText("pa-time", last.date + " " + last.time);
+    setText("pa-temp", last.max + "\u00b0C");
+    setText("pa-zone", last.zone);
+  } else {
+    setPill("pa-pill", "pg", lbl("check", "No alerts this session"));
+    setText("pa-time", "--"); setText("pa-temp", "--"); setText("pa-zone", "--");
+  }
+}
+
+// ─── History tab: saved records (/api/history -> pig_data.csv) + live session ─
+var hist = {mode: "saved", userMode: false, loaded: false, loading: false, available: false, reason: "",
+            days: [], date: null, offset: 0, limit: 100, total: 0, rows: []};
+
+function histEnter() {
+  if (!hist.loading && (!hist.loaded || !hist.available)) histLoad(hist.date, 0);
+}
+function histLoad(date, offset) {
+  hist.loading = true;
+  var q = "/api/history?limit=" + hist.limit + "&offset=" + (offset || 0) + (date ? "&date=" + encodeURIComponent(date) : "");
+  fetch(q, {cache: "no-store"})
+    .then(function (r) { if (r.status === 401) { goLogin(); throw new Error("login required"); } if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(function (d) {
+      hist.loading = false; hist.loaded = true;
+      hist.available = !!d.available && (d.days || []).length > 0;
+      hist.reason = d.reason || (hist.available ? "" : "No saved records yet");
+      hist.days = d.days || []; hist.rows = d.rows || []; hist.total = d.total || 0;
+      hist.date = d.date || null; hist.offset = d.offset || 0;
+      if (!hist.available) hist.mode = "live";
+      else if (!hist.userMode) hist.mode = "saved";
+      if (currentPage === "history") renderHistory();
+    })
+    .catch(function (e) {
+      console.warn("[history]", e);
+      hist.loading = false; hist.loaded = true; hist.available = false; hist.reason = "missing"; hist.mode = "live";
+      if (currentPage === "history") renderHistory();
+    });
+}
+function histSetMode(m) {
+  hist.userMode = true; hist.mode = m;
+  if (m === "saved") { if (hist.available) renderHistory(); else { hist.loaded = false; histLoad(hist.date, 0); renderHistory(); } }
+  else renderHistory();
+}
+function histPick(date) { histLoad(date, 0); }
+function histPage(dir) { histLoad(hist.date, Math.max(0, hist.offset + dir * hist.limit)); }
+function histRefresh() { if (hist.mode === "saved") histLoad(hist.date, hist.offset); else renderHistory(); }
+
+function fmtDay(s) {
+  var m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(s || "");
+  return m ? new Date(+m[1], +m[2] - 1, +m[3]).toLocaleDateString(undefined, {month: "short", day: "2-digit", year: "numeric"}) : (s || "--");
+}
+function histDay() {
+  for (var i = 0; i < hist.days.length; i++) if (hist.days[i].date === hist.date) return hist.days[i];
+  return null;
+}
+function histRowHTML(h) {
+  var sm = statusMeta(h.status), nc = h.nh3 === null ? "#111827" : nh3Meta(h.nh3).color, am = getStateMeta(h.activity);
+  return "<tr><td class='mut'>" + h.date + "</td><td class='mut'>" + h.time + "</td>" +
+    "<td>" + h.max + "\u00b0C</td><td>" + h.avg + "\u00b0C</td>" +
+    "<td style='color:" + nc + ";font-weight:600'>" + (h.nh3 === null ? "--" : h.nh3 + " ppm") + "</td>" +
+    "<td>" + h.risk + "%</td><td>" + esc(h.zone) + "</td>" +
+    "<td style='color:" + am.color + ";font-weight:600'>" + am.label + "</td>" +
+    "<td><span class='pill " + sm.cls + "'>" + sm.label + "</span></td></tr>";
+}
+function histAlertCard(a, zone) {
+  if (a) {
+    var lm = statusMeta(a.status), t = parseTs(a.timestamp);
+    setPill("hl-pill", lm.cls, lm.label);
+    setText("hl-time", fmtDate(t) + " " + fmtTime(t));
+    setText("hl-temp", a.max_temp + "\u00b0C");
+    setText("hl-zone", zone || "--");
+  } else {
+    setPill("hl-pill", "pg", lbl("check", "No alerts logged"));
+    setText("hl-time", "--"); setText("hl-temp", "--"); setText("hl-zone", "--");
+  }
+}
+
+function renderHistory() {
+  var saved = hist.mode === "saved";
+  $("hm-saved").className = saved ? "on" : "";
+  $("hm-live").className = saved ? "" : "on";
+  $("hm-saved").setAttribute("aria-pressed", saved ? "true" : "false");
+  $("hm-live").setAttribute("aria-pressed", saved ? "false" : "true");
+  $("hm-saved-ctl").style.display = saved ? "flex" : "none";
+  var note = $("hm-note"), tb = $("htbl");
+
+  if (!saved) {   // ── live session (same behaviour as before)
+    setText("hm-sub", "Live session · newest first · last 30 readings");
+    if (hist.reason === "missing") {
+      note.style.display = "block";
+      note.textContent = "Saved records are not available yet: the /api/history route was not found. Replace app.py with the updated file and restart main.py.";
+    } else if (hist.loaded && !hist.available) {
+      note.style.display = "block";
+      note.textContent = hist.reason || "No saved records yet.";
+    } else note.style.display = "none";
+    var el = 0, fv = 0, pk = null;
+    histLog.forEach(function (h) {
+      if (h.status === "ELEVATED") el++;
+      if (h.status === "FEVER") fv++;
+      if (h.status !== "NO_PIG" && h.max <= 45 && (pk === null || h.max > pk)) pk = h.max;
+    });
+    setText("hs-total-val", histLog.length); setText("hs-el-val", el); setText("hs-fv-val", fv);
+    setText("hs-pk-val", pk === null ? "--" : pk + "\u00b0C");
+    setText("hs-pk-sub", "Peak temperature (pig detected)");
+    setPill("hs-fv-pill", fv ? "pr" : "pg", fv ? lbl("alert-circle", "Action Required") : lbl("check", "None"));
+    tb.innerHTML = histLog.length
+      ? histLog.slice(-30).reverse().map(histRowHTML).join("")
+      : '<tr><td colspan="9" style="color:#6b7280;text-align:center;padding:28px">Loading data...</td></tr>';
+    setText("hl-readings", histLog.length);
+    var last = null;
+    for (var i = histLog.length - 1; i >= 0; i--) {
+      if (histLog[i].status === "FEVER" || histLog[i].status === "ELEVATED") { last = histLog[i]; break; }
+    }
+    if (last) {
+      setPill("hl-pill", statusMeta(last.status).cls, statusMeta(last.status).label);
+      setText("hl-time", last.date + " " + last.time);
+      setText("hl-temp", last.max + "\u00b0C");
+      setText("hl-zone", last.zone);
+    } else histAlertCard(null);
+    return;
+  }
+
+  // ── saved records
+  setText("hm-sub", "Saved records · newest first");
+  note.style.display = "block";
+  note.textContent = "Saved records come from pig_data.csv. Ammonia, activity and hot zone were not stored in that file, so they show -- for saved readings.";
+  var sel = $("hm-date");
+  sel.innerHTML = hist.days.map(function (d) {
+    return '<option value="' + d.date + '"' + (d.date === hist.date ? " selected" : "") + '>' + fmtDay(d.date) + " — " + d.count.toLocaleString() + " readings</option>";
+  }).join("");
+  var from = hist.total ? hist.offset + 1 : 0, to = Math.min(hist.offset + hist.limit, hist.total);
+  setText("hm-range", hist.loading ? "Loading..." : hist.total ? "Showing " + from + "–" + to + " of " + hist.total.toLocaleString() : "No readings");
+  $("hm-newer").disabled = hist.loading || hist.offset <= 0;
+  $("hm-older").disabled = hist.loading || hist.offset + hist.limit >= hist.total;
+
+  if (!hist.loaded) tb.innerHTML = '<tr><td colspan="9" style="color:#6b7280;text-align:center;padding:28px">Loading saved records...</td></tr>';
+  else if (!hist.rows.length) tb.innerHTML = '<tr><td colspan="9" style="color:#6b7280;text-align:center;padding:28px">No saved readings for this date.</td></tr>';
+  else tb.innerHTML = hist.rows.map(function (r) {
+    var t = parseTs(r.timestamp);
+    return histRowHTML({date: fmtDate(t), time: fmtTime(t), max: r.max_temp, avg: r.avg_temp, nh3: null,
+                        risk: r.fever_risk, zone: "--", activity: "--", status: r.status});
+  }).join("");
+
+  var day = histDay();
+  setText("hs-total-val", day ? day.count.toLocaleString() : "--");
+  setText("hs-el-val", day ? day.elevated : "--");
+  setText("hs-fv-val", day ? day.fever : "--");
+  setText("hs-pk-val", day && day.peak !== null ? day.peak + "\u00b0C" : "--");
+  setText("hs-pk-sub", day && day.outliers ? "Peak temperature · " + day.outliers + " readings above 45\u00b0C not counted" : "Peak temperature (pig detected)");
+  setPill("hs-fv-pill", day && day.fever ? "pr" : "pg", day && day.fever ? lbl("alert-circle", "Action Required") : lbl("check", "None"));
+  setText("hl-readings", day ? day.count.toLocaleString() + " on " + fmtDay(day.date) : "--");
+  histAlertCard(day ? day.last_alert : null, "--");
+}
+
+function renderAnalytics(v) {
+  var h = v.hist, lb = chartLabels(h);
+  lineChart("chart-an-act", [{data: h.map(function (e) { return Math.round(num(e.activity_score) * 100); }), color: "#4f46e5"}],
+            {min: 0, max: 100, labels: lb, label: "Activity score in percent"});
+  var nh = h.map(function (e) { return num(e.nh3_ppm); });
+  lineChart("chart-an-nh3", [{data: nh, color: "#d97706"}],
+            {min: 0, max: Math.max(60, Math.ceil(Math.max.apply(null, nh.concat([0])) * 1.1 / 20) * 20), labels: lb, label: "Ammonia in ppm",
+             lines: [{v: 25, color: "#b45309", label: "25"}, {v: 35, color: "#b91c1c", label: "35"}]});
+  lineChart("chart-an-temp", [{data: h.map(function (e) { return num(e.max_temp); }), color: "#dc2626"},
+                              {data: h.map(function (e) { return num(e.avg_temp); }), color: "#2563eb"}],
+            {labels: lb, dec: 1, label: "Max and average temperature in degrees Celsius"});
+  lineChart("chart-an-risk", [{data: h.map(function (e) { return num(e.fever_risk); }), color: "#7c3aed"}],
+            {min: 0, max: 100, labels: lb, label: "ML fever risk in percent"});
+
+  // status distribution across the recent readings
+  var cnt = {ok: 0, el: 0, fv: 0, np: 0};
+  h.forEach(function (e) {
+    if (e.status === "FEVER") cnt.fv++; else if (e.status === "ELEVATED") cnt.el++; else if (e.status === "NO_PIG") cnt.np++; else cnt.ok++;
+  });
+  var tot = h.length || 1;
+  function pc(n) { return (n / tot * 100).toFixed(1); }
+  if (!h.length) {
+    setHTML("an-dist", '<div class="empty">No readings yet.</div>');
+  } else {
+    setHTML("an-dist",
+      '<div class="dist" role="img" aria-label="Status distribution">' +
+      '<div style="width:' + pc(cnt.ok) + '%;background:#16a34a"></div><div style="width:' + pc(cnt.el) + '%;background:#d97706"></div>' +
+      '<div style="width:' + pc(cnt.fv) + '%;background:#dc2626"></div><div style="width:' + pc(cnt.np) + '%;background:#9ca3af"></div></div>' +
+      '<div class="kv"><span>' + lbl("check", "Normal") + '</span><b>' + cnt.ok + ' readings (' + Math.round(cnt.ok / tot * 100) + '%)</b></div>' +
+      '<div class="kv"><span>' + lbl("alert-triangle", "Elevated") + '</span><b>' + cnt.el + ' readings (' + Math.round(cnt.el / tot * 100) + '%)</b></div>' +
+      '<div class="kv"><span>' + lbl("alert-circle", "Fever") + '</span><b>' + cnt.fv + ' readings (' + Math.round(cnt.fv / tot * 100) + '%)</b></div>' +
+      '<div class="kv"><span>' + lbl("circle", "No pig") + '</span><b>' + cnt.np + ' readings (' + Math.round(cnt.np / tot * 100) + '%)</b></div>');
+  }
+
+  // computed insights
+  var ins = [];
+  ins.push({icon: "thermometer", bg: "#fee2e2", t: "Temperature trend: " + v.trend,
+            s: "Current max " + v.max + "\u00b0C in zone " + v.zone + ". ML fever risk is " + v.risk + "%."});
+  if (nh.length) {
+    var av = nh.reduce(function (a, b) { return a + b; }, 0) / nh.length, pk = Math.max.apply(null, nh);
+    var nt = av >= 35 ? "Ammonia is in the danger range" : av >= 25 ? "Ammonia needs attention" : "Ammonia is within the safe range";
+    ins.push({icon: "wind", bg: "#fef3c7", t: nt,
+              s: "Average " + av.toFixed(1) + " ppm, peak " + pk.toFixed(1) + " ppm over the last " + nh.length + " readings. Safe level is below 25 ppm."});
+  }
+  if (h.length) {
+    var bad = cnt.el + cnt.fv;
+    ins.push({icon: "pig", bg: "#dbeafe", t: bad ? bad + " elevated or fever readings recently" : "No elevated temperature readings recently",
+              s: "Out of the last " + h.length + " readings, " + cnt.fv + " showed fever and " + cnt.el + " were elevated."});
+  }
+  setHTML("an-insights", ins.map(function (i) {
+    return '<div class="row"><div class="ib" style="background:' + i.bg + ';color:' + IBC[i.bg] + '" aria-hidden="true">' + ic(i.icon, 18) + '</div>' +
+      '<div class="t"><b>' + esc(i.t) + '</b><span>' + esc(i.s) + '</span></div></div>';
+  }).join(""));
+}
+
+// ─── main update ─────────────────────────────────────────────────────────────
+function updateAll(d) {
+  lastData = d;
+  if (!seeded) { seedHistory(d); seeded = true; }
+  var v = derive(d);
+  if (v.started) {
+    if (d.timestamp !== lastLoggedTs) { logEntry(v); lastLoggedTs = d.timestamp; }
+    trackActivity(v);
+    setHTML("sysinfo", ic("radio", 14) + " Last reading: <b>" + esc(v.timestamp.slice(11, 19)) + "</b>");
+  }
+  renderPage(currentPage, v);
+}
+
+function fetchData() {
+  if (fetching || document.hidden) return;
+  fetching = true;
+  fetch("/api/data", {cache: "no-store"})
+    .then(function (r) { if (r.status === 401) { goLogin(); throw new Error("login required"); } if (r.status === 403) { location.href = "/change-password"; throw new Error("password change required"); } if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(function (d) {
+      setConn(true);
+      try { updateAll(d); } catch (e) { console.error("[ui]", e); }
+    })
+    .catch(function (e) { setConn(false); console.warn("[data]", e); })
+    .then(function () { fetching = false; });
+}
+
+// ─── analytics (correlations) ────────────────────────────────────────────────
+function corrColor(v) {
+  var a = Math.abs(v);
+  if (a >= 0.6) return v < 0 ? "#b91c1c" : "#16a34a";
+  if (a >= 0.3) return "#b45309";
+  return "#6b7280";
+}
+function corrWord(v) {
+  var a = Math.abs(v);
+  return a >= 0.6 ? "Strong" : a >= 0.3 ? "Moderate" : "Weak";
+}
+
+function fetchAnalytics() {
+  fetch("/api/analytics", {cache: "no-store"}).then(function (r) { if (r.status === 401) { goLogin(); throw new Error("login required"); } return r.json(); }).then(function (d) {
+    if (!d.available) {
+      setText("analytics-status", d.reason || "Not enough data yet");
+      $("corr-insights").style.display = "none";
+      ["c1", "c2", "c3"].forEach(function (k) { setText("an-" + k + "-val", "--"); setColor("an-" + k + "-val", ""); setPill("an-" + k + "-pill", "pn", "Waiting"); });
+      return;
+    }
+    setText("analytics-status", "Based on the last " + d.sample_size + " readings");
+    setText("an-n-val", d.sample_size);
+    $("corr-insights").style.display = "block";
+    var pairs = [["an-c1", "temp_activity"], ["an-c2", "temp_ammonia"], ["an-c3", "ammonia_activity"]];
+    var html = "";
+    pairs.forEach(function (p) {
+      var data = d[p[1]];
+      if (!data) return;
+      setText(p[0] + "-val", data.value);
+      setColor(p[0] + "-val", corrColor(data.value));
+      setPill(p[0] + "-pill", Math.abs(data.value) >= 0.6 ? (data.value < 0 ? "pr" : "pg") : Math.abs(data.value) >= 0.3 ? "pa" : "pn", corrWord(data.value));
+      html += '<div class="row"><div class="ib" style="background:#ede9fe;color:#6d28d9" aria-hidden="true">' + ic("link", 18) + '</div><div class="t"><b>' + esc(data.insight) + '</b><span>Correlation value: ' + data.value + '</span></div></div>';
+    });
+    setHTML("corr-insights", html);
+  }).catch(function (e) { console.warn("[analytics]", e); });
+}
+
+// ─── expandable live video ───────────────────────────────────────────────────
+// Every camera box gets an Expand button. Expanded = full screen (real fullscreen + landscape
+// lock where the browser allows it, e.g. Android Chrome; otherwise a full-window overlay that is
+// turned sideways when the phone is held upright, e.g. iPhone). Esc / Close / system back exits.
+(function () {
+  var SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
+  var I_EXPAND = SVG + '<path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg>';
+  var I_CLOSE  = SVG + '<path d="M18 6 6 18M6 6l12 12"/></svg>';
+  var I_ROTATE = SVG + '<path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>';
+  var open = null;
+
+  function fsElement() { return document.fullscreenElement || document.webkitFullscreenElement; }
+  function portrait() { return window.innerHeight > window.innerWidth; }
+  function quiet(p) { if (p && p.catch) p.catch(function () {}); }
+
+  function setBtn(el, isOpen) {
+    el._xb.innerHTML = (isOpen ? I_CLOSE + " Close" : I_EXPAND + " Expand");
+    el._xb.setAttribute("aria-label", isOpen ? "Close expanded video" : "Expand video to full screen");
+  }
+
+  function collapse() {
+    if (!open) return;
+    var el = open;
+    open = null;
+    el.classList.remove("full", "rot");
+    document.body.classList.remove("cam-lock");
+    setBtn(el, false);
+    try { if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch (e) {}
+    if (fsElement()) {
+      try { quiet((document.exitFullscreen || document.webkitExitFullscreen).call(document)); } catch (e) {}
+    }
+  }
+
+  function turnSideways(el) { if (open === el && portrait()) el.classList.add("rot"); }
+
+  function expand(el) {
+    if (open) collapse();
+    open = el;
+    el.classList.add("full");
+    document.body.classList.add("cam-lock");
+    setBtn(el, true);
+    var req = el.requestFullscreen || el.webkitRequestFullscreen;
+    if (!req) { turnSideways(el); return; }
+    var lock = function () {
+      try {
+        if (screen.orientation && screen.orientation.lock) {
+          screen.orientation.lock("landscape").catch(function () { turnSideways(el); });
+        } else { turnSideways(el); }
+      } catch (e) { turnSideways(el); }
+    };
+    try {
+      var p = req.call(el);
+      if (p && p.then) p.then(lock, function () { turnSideways(el); }); else lock();
+    } catch (e) { turnSideways(el); }
+  }
+
+  function init() {
+    Array.prototype.forEach.call(document.querySelectorAll(".cam"), function (el) {
+      var ctl = document.createElement("div");
+      ctl.className = "cam-ctl";
+      var rb = document.createElement("button");
+      rb.type = "button"; rb.className = "cam-btn cam-rot";
+      rb.innerHTML = I_ROTATE + " Rotate";
+      rb.setAttribute("aria-label", "Rotate video");
+      rb.addEventListener("click", function () { el.classList.toggle("rot"); });
+      var xb = document.createElement("button");
+      xb.type = "button"; xb.className = "cam-btn cam-expand";
+      xb.addEventListener("click", function () { if (open === el) collapse(); else expand(el); });
+      ctl.appendChild(rb); ctl.appendChild(xb);
+      el.appendChild(ctl);
+      el._xb = xb;
+      setBtn(el, false);
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") collapse(); });
+    // leaving real fullscreen with the system gesture / back button also closes the overlay
+    ["fullscreenchange", "webkitfullscreenchange"].forEach(function (n) {
+      document.addEventListener(n, function () { if (open && !fsElement()) collapse(); });
+    });
+  }
+  init();
+})();
+
+// ═══════════════ accounts, notifications, users, activity logs ═══════════════
+var ME = window.SG || {role: "farmer", name: "User", csrf: ""};
+var IS_ADMIN = ME.role === "admin";
+
+function api(method, url, body) {
+  var opt = {method: method, headers: {"X-CSRF-Token": ME.csrf}, cache: "no-store"};
+  if (body !== undefined) { opt.headers["Content-Type"] = "application/json"; opt.body = JSON.stringify(body); }
+  return fetch(url, opt).then(function (r) {
+    if (r.status === 401) { goLogin(); throw new Error("login required"); }
+    return r.json().catch(function () { return {}; }).then(function (j) {
+      if (r.status === 403 && j.error === "password change required") { location.href = "/change-password"; }
+      if (!r.ok) { var e = new Error(j.error || ("HTTP " + r.status)); e.data = j; throw e; }
+      return j;
+    });
+  });
+}
+var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+function fmtStamp(s) {            // "2026-12-14 09:27:03" (server time) -> "14 Dec 2026, 09:27"
+  var m = /^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/.exec(s || "");
+  return m ? (+m[3]) + " " + MONTHS[+m[2] - 1] + " " + m[1] + ", " + m[4] + ":" + m[5] : (s || "--");
+}
+function fmtStampSec(s) {
+  var m = /^(\d{4}-\d{2}-\d{2})[ T](\d{2}:\d{2}:\d{2})/.exec(s || "");
+  return m ? m[1] + " " + m[2] : (s || "--");
+}
+
+// ─── who is signed in ───
+(function () {
+  setText("u-name", ME.name || "User");
+  setText("u-role", IS_ADMIN ? "Administrator" : "Farmer");
+  if (IS_ADMIN) {
+    Array.prototype.forEach.call(document.querySelectorAll(".adm"), function (e) { e.style.display = ""; });
+  }
+})();
+
+// ─── notifications: live badge + panel (Server-Sent Events) ───
+var N = {items: [], unread: 0};
+var NP = {items: [], total: 0, filter: "all", offset: 0};
+
+function applyTitle() {
+  var t = TITLES[currentPage] || "";
+  document.title = (N.unread ? "(" + N.unread + ") " : "") + "SwineGuard Monitor - " + t;
+}
+function setBadge(n) {
+  N.unread = n;
+  var txt = n > 99 ? "99+" : String(n);
+  [["nbadge", "on"], ["navbadge", "on"]].forEach(function (p) {
+    var e = $(p[0]);
+    e.textContent = txt;
+    e.classList.toggle(p[1], n > 0);
+  });
+  $("bell").setAttribute("aria-label", n ? "Notifications, " + n + " unread" : "Notifications");
+  applyTitle();
+}
+function notifHTML(n, withToggle) {
+  return '<div class="nitem lv-' + esc(n.level) + (n.read ? "" : " unread") + '" data-id="' + n.id + '" data-link="' + esc(n.link || "") + '" tabindex="0" role="button">' +
+    '<span class="nd" aria-hidden="true"></span><div class="nbody"><b>' + esc(n.title) + '</b><span>' + esc(n.message) + '</span><em>' + esc(fmtStamp(n.created_at)) + (n.read ? "" : " · unread") + '</em></div>' +
+    (withToggle ? '<button type="button" class="ntoggle" data-toggle="' + n.id + '">' + (n.read ? "Mark unread" : "Mark read") + '</button>' : "") + '</div>';
+}
+function renderPanel() {
+  var list = $("nplist");
+  var items = N.items.slice(0, 8);
+  list.innerHTML = items.length ? items.map(function (n) { return notifHTML(n, false); }).join("") : '<div class="empty">No notifications yet.</div>';
+}
+function loadNotifs() {
+  return api("GET", "/api/notifications?limit=8").then(function (d) { N.items = d.items; setBadge(d.unread); renderPanel(); }).catch(function () {});
+}
+function markRead(id, read) {
+  return api("POST", "/api/notifications/" + id + "/read", {read: read}).then(function (d) {
+    [N.items, NP.items].forEach(function (arr) { arr.forEach(function (n) { if (n.id === id) n.read = read; }); });
+    setBadge(d.unread); renderPanel(); renderNotifPage();
+  }).catch(function (e) { toast("Could not update: " + e.message); });
+}
+function markAll() {
+  return api("POST", "/api/notifications/read-all").then(function () {
+    [N.items, NP.items].forEach(function (arr) { arr.forEach(function (n) { n.read = true; }); });
+    setBadge(0); renderPanel(); renderNotifPage();
+  }).catch(function () {});
+}
+function openNotif(el) {
+  var id = +el.getAttribute("data-id"), link = el.getAttribute("data-link");
+  markRead(id, true);
+  if (link) { closePanel(); location.hash = link; }
+}
+function openPanel() { $("npanel").hidden = false; $("bell").setAttribute("aria-expanded", "true"); loadNotifs(); }
+function closePanel() { $("npanel").hidden = true; $("bell").setAttribute("aria-expanded", "false"); }
+$("bell").addEventListener("click", function (e) { e.stopPropagation(); if ($("npanel").hidden) openPanel(); else closePanel(); });
+document.addEventListener("click", function (e) { if (!$("bellwrap").contains(e.target)) closePanel(); });
+document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !$("npanel").hidden) { closePanel(); $("bell").focus(); } });
+$("np-readall").addEventListener("click", markAll);
+$("np-all").addEventListener("click", closePanel);
+function bindNotifList(el) {
+  el.addEventListener("click", function (e) {
+    var t = e.target.closest("[data-toggle]");
+    if (t) { e.stopPropagation(); var id = +t.getAttribute("data-toggle"); var cur = NP.items.concat(N.items).filter(function (n) { return n.id === id; })[0]; markRead(id, cur ? !cur.read : true); return; }
+    var it = e.target.closest(".nitem");
+    if (it) openNotif(it);
+  });
+  el.addEventListener("keydown", function (e) {
+    if ((e.key === "Enter" || e.key === " ") && e.target.classList.contains("nitem")) { e.preventDefault(); openNotif(e.target); }
+  });
+}
+bindNotifList($("nplist"));
+bindNotifList($("nf-list"));
+
+// full page
+function renderNotifPage() {
+  if (currentPage !== "notifications") return;
+  $("nf-list").innerHTML = NP.items.length ? NP.items.map(function (n) { return notifHTML(n, true); }).join("")
+    : '<div class="empty">' + (NP.filter === "unread" ? "You are all caught up." : "No notifications yet.") + '</div>';
+  setText("nf-count", NP.total ? "Showing " + NP.items.length + " of " + NP.total : "");
+  $("nf-more").style.display = NP.items.length < NP.total ? "" : "none";
+  $("nf-all").classList.toggle("on", NP.filter === "all");
+  $("nf-unread").classList.toggle("on", NP.filter === "unread");
+}
+function loadNotifPage(more) {
+  if (!more) NP.offset = 0;
+  api("GET", "/api/notifications?limit=30&offset=" + NP.offset + (NP.filter === "unread" ? "&filter=unread" : "")).then(function (d) {
+    NP.items = more ? NP.items.concat(d.items) : d.items;
+    NP.total = d.total; NP.offset = NP.items.length;
+    setBadge(d.unread); renderNotifPage();
+  }).catch(function () {});
+}
+$("nf-all").addEventListener("click", function () { NP.filter = "all"; loadNotifPage(false); });
+$("nf-unread").addEventListener("click", function () { NP.filter = "unread"; loadNotifPage(false); });
+$("nf-readall").addEventListener("click", markAll);
+$("nf-more").addEventListener("click", function () { loadNotifPage(true); });
+
+function startStream() {
+  if (!window.EventSource) { setInterval(loadNotifs, 15000); return; }
+  var es = new EventSource("/api/notifications/stream");
+  es.addEventListener("notification", function (e) {
+    var n = JSON.parse(e.data);
+    if (!N.items.some(function (x) { return x.id === n.id; })) N.items.unshift(n);
+    setBadge(n.unread);
+    renderPanel();
+    var b = $("bell"); b.classList.remove("ring"); void b.offsetWidth; b.classList.add("ring");
+    toast(n.title);
+    if (currentPage === "notifications") loadNotifPage(false);
+  });
+  es.addEventListener("count", function (e) {
+    var d = JSON.parse(e.data);
+    setBadge(d.unread);
+    if (d.all) { N.items.forEach(function (n) { n.read = true; }); }
+    else if (d.id !== undefined) { N.items.forEach(function (n) { if (n.id === d.id) n.read = d.read; }); }
+    renderPanel();
+    if (currentPage === "notifications") loadNotifPage(false);
+  });
+  es.onopen = function () { loadNotifs(); };        // catch up after a dropped connection
+  es.onerror = function () {
+    if (es.readyState === 2) { fetch("/api/me").then(function (r) { if (r.status === 401) goLogin(); }).catch(function () {}); }
+  };
+}
+loadNotifs();
+startStream();
+setInterval(loadNotifs, 60000);                     // safety net if a proxy ever blocks the live stream
+
+// ─── users (administrator) ───
+function userStatusPills(u) {
+  var p = [];
+  p.push(u.is_active ? '<span class="pill pg">Active</span>' : '<span class="pill pr">Disabled</span>');
+  if (u.temp_password_pending) p.push(u.temp_password_expired ? '<span class="pill pr">Temp password expired</span>' : '<span class="pill pb">Temp password pending</span>');
+  else if (!u.email_verified) p.push('<span class="pill pa">E-mail not verified</span>');
+  else p.push('<span class="pill pgray">E-mail verified</span>');
+  return '<div class="umeta">' + p.join("") + '</div>';
+}
+function loadUsers() {
+  api("GET", "/api/admin/users").then(function (d) {
+    var rows = d.users.map(function (u) {
+      var self = u.id === d.me;
+      var roleCell = self ? '<span class="pill pb">' + (u.role === "admin" ? "Administrator" : "Farmer") + ' (you)</span>' :
+        '<select data-role="' + u.id + '" aria-label="Role of ' + esc(u.username) + '"><option value="farmer"' + (u.role === "farmer" ? " selected" : "") + '>Farmer</option><option value="admin"' + (u.role === "admin" ? " selected" : "") + '>Administrator</option></select>';
+      var acts = self ? '<span class="mut">-</span>' :
+        '<div class="acts nw"><button class="btn sec sm" type="button" data-act="toggle" data-id="' + u.id + '" data-active="' + (u.is_active ? 1 : 0) + '">' + (u.is_active ? "Disable" : "Enable") + '</button>' +
+        '<button class="btn sec sm" type="button" data-act="temp" data-id="' + u.id + '">New password</button>' +
+        '<button class="btn dng sm" type="button" data-act="del" data-id="' + u.id + '">Delete</button></div>';
+      return '<tr><td><b>' + esc(u.full_name) + '</b><div class="mut" style="font-size:12px">@' + esc(u.username) + '</div></td><td>' + esc(u.email) + '</td><td>' + roleCell + '</td><td>' + userStatusPills(u) + '</td><td class="mut">' + esc(u.last_login_at ? fmtStamp(u.last_login_at) : "Never") + '</td><td>' + acts + '</td></tr>';
+    });
+    $("ut-body").innerHTML = rows.join("") || '<tr><td colspan="6" class="empty">No users.</td></tr>';
+  }).catch(function (e) { $("ut-body").innerHTML = '<tr><td colspan="6" class="empty">' + esc(e.message) + '</td></tr>'; });
+}
+$("ut-body").addEventListener("click", function (e) {
+  var b = e.target.closest("button[data-act]");
+  if (!b) return;
+  var id = +b.getAttribute("data-id"), act = b.getAttribute("data-act");
+  if (act === "toggle") {
+    var enable = b.getAttribute("data-active") === "0";
+    if (!enable && !confirm("Disable this account? The user will be signed out and cannot sign in.")) return;
+    api("PATCH", "/api/admin/users/" + id, {is_active: enable}).then(function () { toast(enable ? "Account enabled" : "Account disabled"); loadUsers(); }).catch(function (er) { toast(er.message); });
+  } else if (act === "temp") {
+    if (!confirm("Issue a new temporary password? It is e-mailed to the user and their current password stops working.")) return;
+    api("POST", "/api/admin/users/" + id + "/temp-password").then(function (d) { toast(d.email_sent ? "Temporary password e-mailed" : "Could not send the e-mail - check the mail settings"); loadUsers(); }).catch(function (er) { toast(er.message); });
+  } else if (act === "del") {
+    if (!confirm("Delete this account permanently? Their past activity stays in the log.")) return;
+    api("DELETE", "/api/admin/users/" + id).then(function () { toast("Account deleted"); loadUsers(); }).catch(function (er) { toast(er.message); });
+  }
+});
+$("ut-body").addEventListener("change", function (e) {
+  var s = e.target.closest("select[data-role]");
+  if (!s) return;
+  api("PATCH", "/api/admin/users/" + s.getAttribute("data-role"), {role: s.value}).then(function () { toast("Role updated"); loadUsers(); }).catch(function (er) { toast(er.message); loadUsers(); });
+});
+$("uf").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var go = $("uf-go"); go.disabled = true;
+  api("POST", "/api/admin/users", {full_name: $("uf-name").value, username: $("uf-user").value, email: $("uf-mail").value, role: $("uf-role").value})
+    .then(function (d) {
+      toast(d.email_sent ? "Account created - temporary password e-mailed" : (d.email_error || "Account created, but the e-mail failed"));
+      $("uf").reset(); loadUsers();
+    }).catch(function (er) { toast(er.message); }).then(function () { go.disabled = false; });
+});
+
+// ─── activity logs (administrator) ───
+var LG = {offset: 0, limit: 50, total: 0, ready: false};
+var STATUS_PILL = {success: "pg", failed: "pr", warning: "pa", info: "pb"};
+function logQuery(withPaging) {
+  var p = [["q", "lg-q"], ["module", "lg-module"], ["action", "lg-action"], ["status", "lg-status"], ["role", "lg-role"], ["date_from", "lg-from"], ["date_to", "lg-to"]]
+    .map(function (x) { var v = $(x[1]).value.trim(); return v ? x[0] + "=" + encodeURIComponent(v) : ""; }).filter(Boolean);
+  if (withPaging) p.push("limit=" + LG.limit, "offset=" + LG.offset);
+  return p.join("&");
+}
+function loadLogs() {
+  api("GET", "/api/admin/logs?" + logQuery(true)).then(function (d) {
+    LG.total = d.total;
+    $("lg-body").innerHTML = d.items.map(function (r) {
+      return '<tr><td class="mut">' + esc(fmtStampSec(r.created_at)) + '</td><td>' + esc(r.username) + '</td><td>' + esc(r.role) + '</td><td>' + esc(r.module) + '</td><td><code>' + esc(r.action) + '</code></td><td class="wrapc">' + esc(r.description) + '</td><td><span class="pill ' + (STATUS_PILL[r.status] || "pb") + '">' + esc(r.status) + '</span></td></tr>';
+    }).join("") || '<tr><td colspan="7" class="empty">No activity matches these filters.</td></tr>';
+    var from = d.total ? LG.offset + 1 : 0, to = Math.min(LG.offset + LG.limit, d.total);
+    setText("lg-count", "Showing " + from + "-" + to + " of " + d.total);
+    $("lg-prev").disabled = LG.offset <= 0;
+    $("lg-next").disabled = LG.offset + LG.limit >= d.total;
+  }).catch(function (e) { $("lg-body").innerHTML = '<tr><td colspan="7" class="empty">' + esc(e.message) + '</td></tr>'; });
+}
+function initLogs() {
+  if (!LG.ready) {
+    LG.ready = true;
+    api("GET", "/api/admin/logs/options").then(function (o) {
+      o.modules.forEach(function (m) { $("lg-module").insertAdjacentHTML("beforeend", '<option>' + esc(m) + '</option>'); });
+      o.actions.forEach(function (a) { $("lg-action").insertAdjacentHTML("beforeend", '<option>' + esc(a) + '</option>'); });
+    }).catch(function () {});
+  }
+  loadLogs();
+}
+$("lg-form").addEventListener("submit", function (e) { e.preventDefault(); LG.offset = 0; loadLogs(); });
+$("lg-reset").addEventListener("click", function () { $("lg-form").reset(); LG.offset = 0; loadLogs(); });
+$("lg-prev").addEventListener("click", function () { LG.offset = Math.max(0, LG.offset - LG.limit); loadLogs(); });
+$("lg-next").addEventListener("click", function () { LG.offset += LG.limit; loadLogs(); });
+$("lg-export").addEventListener("click", function () { window.location.href = "/api/admin/logs/export?" + logQuery(false); });
+$("lg-verify").addEventListener("click", function () {
+  var box = $("lg-integrity");
+  api("GET", "/api/admin/logs/verify").then(function (r) {
+    box.style.display = "flex";
+    box.className = "alert " + (r.ok ? "success" : "danger");
+    box.textContent = r.ok ? "Audit trail intact: all " + r.checked + " entries verified." : "WARNING: the audit trail was altered. The first damaged entry is #" + r.first_bad_id + ".";
+    if (LG.ready) loadLogs();
+  }).catch(function (e) { toast(e.message); });
+});
+
+// ─── start ───────────────────────────────────────────────────────────────────
+clk();
+setInterval(clk, 1000);
+route();
+fetchData();
+setInterval(fetchData, 1000);
+fetchAnalytics();
+setInterval(fetchAnalytics, 5000);
+</script>
+</body>
+</html>

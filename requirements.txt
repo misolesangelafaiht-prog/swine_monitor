@@ -1,0 +1,9 @@
+flask>=3.0
+numpy
+opencv-python-headless
+scikit-learn
+# Raspberry Pi hardware (install on the Pi only)
+picamera2
+adafruit-circuitpython-mlx90640
+adafruit-circuitpython-ads1x15
+RPi.GPIO
