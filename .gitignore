@@ -1,0 +1,15 @@
+.env
+instance/
+outbox/
+*.db
+*.db-wal
+*.db-shm
+__pycache__/
+*.pyc
+*.save
+subscribers.json
+dashboard_auth.json
+pig_data.csv
+ammonia_log.csv
+baseline_state.json
+raw_stats.json
