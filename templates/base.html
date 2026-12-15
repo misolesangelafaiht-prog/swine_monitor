@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}SwineGuard Monitor{% endblock %}</title>
+<link rel="icon" type="image/png" href="/static/brand/logo.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Inter','Segoe UI',Arial,sans-serif}
+body{min-height:100vh;background:#f8fafc;display:flex;align-items:center;justify-content:center;padding:20px;color:#111827}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:32px 28px;width:100%;max-width:400px;box-shadow:0 4px 18px rgba(15,23,42,.07)}
+.logo{width:46px;height:46px;border-radius:12px;display:block;margin-bottom:18px}
+h1{font-size:21px;margin-bottom:6px}
+p{color:#6b7280;font-size:13px;line-height:1.55;margin-bottom:18px}
+label{display:block;font-size:12px;font-weight:600;color:#374151;margin-bottom:6px}
+input,select{width:100%;border:1px solid #d1d5db;border-radius:9px;padding:11px 12px;font-size:14px;margin-bottom:16px;background:#fff}
+input:focus,select:focus{outline:2px solid #818cf8;outline-offset:1px;border-color:#818cf8}
+button,.btn{display:block;width:100%;background:#4f46e5;color:#fff;border:0;border-radius:9px;padding:11px;font-size:14px;font-weight:600;cursor:pointer;text-align:center;text-decoration:none}
+button:hover,.btn:hover{background:#4338ca}
+.btn.ghost{background:#fff;color:#374151;border:1px solid #d1d5db;margin-top:10px}
+.btn.ghost:hover{background:#f8fafc}
+.err,.ok,.note{border-radius:9px;padding:10px 12px;font-size:13px;font-weight:600;margin-bottom:16px;line-height:1.5}
+.err{background:#fee2e2;color:#991b1b;border:1px solid #fecaca}
+.ok{background:#dcfce7;color:#166534;border:1px solid #bbf7d0}
+.note{background:#eef2ff;color:#3730a3;border:1px solid #c7d2fe;font-weight:500}
+.links{margin-top:18px;font-size:13px;text-align:center;color:#6b7280;line-height:1.9}
+.links a{color:#4f46e5;font-weight:600;text-decoration:none}
+.links a:hover{text-decoration:underline}
+.hint{font-size:11px;color:#6b7280;margin:-10px 0 16px;line-height:1.4}
+.big{font-size:34px;text-align:center;margin-bottom:10px}
+</style></head><body>
+<main class="card">
+<img class="logo" src="/static/brand/logo.png" alt="SwineGuard logo" width="46" height="46">
+{% with msgs = get_flashed_messages(with_categories=true) %}{% for cat, m in msgs %}<div class="{{ 'ok' if cat == 'success' else 'err' }}" role="status">{{ m }}</div>{% endfor %}{% endwith %}
+{% block body %}{% endblock %}
+</main></body></html>

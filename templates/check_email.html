@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}SwineGuard Monitor - Check your e-mail{% endblock %}
+{% block body %}
+<h1>Check your e-mail</h1>
+{% if sent %}
+<p>We sent a verification link to <b>{{ email }}</b>. Open it to activate your account. The link works once and expires in {{ hours }} hours.</p>
+{% else %}
+<div class="err" role="alert">Your account was created, but we could not send the e-mail right now.</div>
+<p>You can ask for a new verification e-mail below.</p>
+{% endif %}
+<a class="btn ghost" href="/resend-verification">Send it again</a>
+<a class="btn ghost" href="/login">Back to sign in</a>
+{% endblock %}

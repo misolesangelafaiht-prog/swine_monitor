@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}SwineGuard Monitor - Create account{% endblock %}
+{% block body %}
+<form method="post" action="/register">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<h1>Create your account</h1>
+<p>We will e-mail you a link to confirm your address before you can sign in.</p>
+{% if error %}<div class="err" role="alert">{{ error }}</div>{% endif %}
+<label for="full_name">Full name</label>
+<input id="full_name" name="full_name" value="{{ form.get('full_name','') }}" autocomplete="name" required maxlength="80">
+<label for="username">Username</label>
+<input id="username" name="username" value="{{ form.get('username','') }}" autocomplete="username" required maxlength="30">
+<label for="email">E-mail address</label>
+<input id="email" name="email" type="email" value="{{ form.get('email','') }}" autocomplete="email" required maxlength="120">
+<label for="password">Password</label>
+<input id="password" name="password" type="password" autocomplete="new-password" required minlength="8">
+<div class="hint">At least 8 characters with a letter and a number.</div>
+<label for="password2">Repeat password</label>
+<input id="password2" name="password2" type="password" autocomplete="new-password" required>
+<label for="code">Farm registration code</label>
+<input id="code" name="code" value="{{ form.get('code','') }}" autocomplete="off" required>
+<div class="hint">Ask your farm administrator for this code.</div>
+<button type="submit">Register</button>
+<div class="links">Already registered? <a href="/login">Sign in</a></div>
+</form>
+{% endblock %}

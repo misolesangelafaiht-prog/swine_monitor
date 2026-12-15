@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}SwineGuard Monitor - Reset password{% endblock %}
+{% block body %}
+<form method="post" action="/reset-password">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<input type="hidden" name="token" value="{{ token }}">
+<h1>Choose a new password</h1>
+<p>Account: <b>{{ username }}</b>. This link can only be used once.</p>
+{% if error %}<div class="err" role="alert">{{ error }}</div>{% endif %}
+<label for="password">New password</label>
+<input id="password" name="password" type="password" autocomplete="new-password" required minlength="8" autofocus>
+<div class="hint">At least 8 characters with a letter and a number.</div>
+<label for="password2">Repeat new password</label>
+<input id="password2" name="password2" type="password" autocomplete="new-password" required>
+<button type="submit">Save new password</button>
+</form>
+{% endblock %}

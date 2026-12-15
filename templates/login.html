@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}SwineGuard Monitor - Sign in{% endblock %}
+{% block body %}
+<form method="post" action="/login">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<input type="hidden" name="next" value="{{ next }}">
+<h1>SwineGuard Monitor</h1>
+<p>Sign in to view the live farm dashboard.</p>
+{% if error %}<div class="err" role="alert">{{ error }}{% if resend %} <a href="/resend-verification">Send the verification e-mail again</a>.{% endif %}</div>{% endif %}
+<label for="username">Username or e-mail</label>
+<input id="username" name="username" type="text" autocomplete="username" value="{{ ident or '' }}" required autofocus>
+<label for="password">Password</label>
+<input id="password" name="password" type="password" autocomplete="current-password" required>
+<button type="submit">Sign in</button>
+<div class="links"><a href="/forgot-password">Forgot password?</a>{% if registration_open %}<br>New here? <a href="/register">Create an account</a>{% endif %}</div>
+</form>
+{% endblock %}
